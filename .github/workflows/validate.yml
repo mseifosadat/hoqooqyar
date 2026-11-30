@@ -1,0 +1,21 @@
+name: Validate Hoqooqyar
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check app.js
+      - name: Validate JSON and legal data model
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('legal-monitoring/schemas/legal-document.schema.json','utf8')); JSON.parse(require('fs').readFileSync('legal-monitoring/taxonomy/iranian-legal-document-types.json','utf8')); JSON.parse(require('fs').readFileSync('civil_code_tranche_01.json','utf8'));"
+          node scripts/validate-legal-model.mjs
