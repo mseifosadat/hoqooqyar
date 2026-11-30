@@ -370,6 +370,25 @@
         "additionalProperties": true
       }
     },
+    "verificationEvents": {
+      "type": "array",
+      "description": "Append-only record of verification and source-check events.",
+      "items": {
+        "type": "object",
+        "required": ["eventType", "occurredAt"],
+        "properties": {
+          "id": {"type": "string"},
+          "eventType": {"type": "string", "enum": ["created", "source_checked", "text_compared", "status_reviewed", "verification_upgraded", "verification_downgraded", "correction_recorded"]},
+          "occurredAt": {"type": "string", "format": "date-time"},
+          "actor": {"type": ["string", "null"]},
+          "note": {"type": "string"},
+          "sourceIds": {"type": "array", "items": {"type": "string"}},
+          "previousLevel": {"type": ["string", "null"]},
+          "newLevel": {"type": ["string", "null"]}
+        },
+        "additionalProperties": true
+      }
+    },
     "relations": {
       "type": "array",
       "items": {
