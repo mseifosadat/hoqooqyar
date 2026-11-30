@@ -314,8 +314,8 @@
               "section",
               "article",
               "paragraph",
-              " بند",
-              "تبصره",
+              "clause",
+              "subclause",
               "note",
               "annex",
               "appendix",
@@ -506,6 +506,34 @@
     "updatedAt": {
       "type": "string",
       "format": "date-time"
+    },
+    "originalDate": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "calendar": {
+          "type": "string",
+          "enum": [
+            "gregorian",
+            "jalali",
+            "hijri",
+            "unknown"
+          ]
+        },
+        "normalizedGregorian": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      },
+      "additionalProperties": true
     }
   },
   "additionalProperties": true
