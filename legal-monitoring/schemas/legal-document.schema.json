@@ -1,0 +1,512 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hoqooqyar.app/schemas/legal-document.schema.json",
+  "title": "Hoqooqyar Universal Iranian Legal Document",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "documentType",
+    "text",
+    "verification"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "documentType": {
+      "type": "string",
+      "enum": [
+        "constitution",
+        "law",
+        "experimental_law",
+        "annual_budget_law",
+        "development_plan_law",
+        "regulation",
+        "bylaw",
+        "executive_regulation",
+        "resolution",
+        "circular",
+        "directive",
+        "instruction",
+        "unified_procedure_ruling",
+        "administrative_court_general_board_ruling",
+        "advisory_opinion",
+        "judicial_precedent",
+        "contract_template",
+        "treaty",
+        "parliamentary_rule",
+        "municipal_rule",
+        "professional_rule",
+        "other"
+      ]
+    },
+    "legacyType": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "documentNumber": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "adoptionDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "promulgationDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "publicationDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "effectiveFrom": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "effectiveTo": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "jurisdiction": {
+      "type": "string",
+      "default": "IR"
+    },
+    "issuingAuthority": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "approvalAuthority": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "publication": {
+      "type": "object",
+      "properties": {
+        "gazetteNumber": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gazetteDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "page": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      },
+      "additionalProperties": true
+    },
+    "legalStatus": {
+      "type": "string",
+      "enum": [
+        "in_force",
+        "amended",
+        "partially_repealed",
+        "repealed",
+        "suspended",
+        "expired",
+        "non_final",
+        "unknown"
+      ]
+    },
+    "validity": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "valid",
+            "partially_valid",
+            "invalid",
+            "not_yet_effective",
+            "expired",
+            "unknown",
+            "needs_verification"
+          ]
+        },
+        "validFrom": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "validTo": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "temporalNotes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "verification": {
+      "type": "object",
+      "required": [
+        "level"
+      ],
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "unverified",
+            "partially_verified",
+            "officially_verified"
+          ]
+        },
+        "verifiedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "verifiedBy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "basis": {
+          "type": "string"
+        },
+        "sourcesChecked": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "sourceId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "authority": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "sourceType": {
+            "type": "string",
+            "enum": [
+              "official_database",
+              "official_gazette",
+              "issuing_body",
+              "court",
+              "secondary",
+              "archive",
+              "other"
+            ]
+          },
+          "retrievedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "reliabilityNote": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "text": {
+      "type": "string"
+    },
+    "provisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "parentId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "preamble",
+              "chapter",
+              "section",
+              "article",
+              "paragraph",
+              " بند",
+              "تبصره",
+              "note",
+              "annex",
+              "appendix",
+              "other"
+            ]
+          },
+          "number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "effectiveFrom": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "effectiveTo": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "in_force",
+              "amended",
+              "repealed",
+              "unknown"
+            ]
+          },
+          "sourceLocator": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "relationType",
+          "targetDocumentId"
+        ],
+        "properties": {
+          "relationType": {
+            "type": "string",
+            "enum": [
+              "amends",
+              "amended_by",
+              "repeals",
+              "repealed_by",
+              "partially_repeals",
+              "implements",
+              "implemented_by",
+              "interprets",
+              "interpreted_by",
+              "supersedes",
+              "superseded_by",
+              "cites",
+              "related_to",
+              "conflicts_with",
+              "resolves_conflict"
+            ]
+          },
+          "targetDocumentId": {
+            "type": "string"
+          },
+          "targetProvisionId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "legalBasis": {
+            "type": "string"
+          },
+          "verificationLevel": {
+            "type": "string",
+            "enum": [
+              "unverified",
+              "partially_verified",
+              "officially_verified"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "versions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "versionId",
+          "text"
+        ],
+        "properties": {
+          "versionId": {
+            "type": "string"
+          },
+          "validFrom": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "validTo": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "changeInstrumentId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "changeDescription": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "sourceUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "verificationLevel": {
+            "type": "string",
+            "enum": [
+              "unverified",
+              "partially_verified",
+              "officially_verified"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": true
+}
