@@ -1,0 +1,151 @@
+{
+  "version": "0.5.0",
+  "jurisdiction": "IR",
+  "documentTypes": [
+    [
+      "constitution",
+      "قانون اساسی"
+    ],
+    [
+      "law",
+      "قانون"
+    ],
+    [
+      "experimental_law",
+      "قانون آزمایشی"
+    ],
+    [
+      "annual_budget_law",
+      "قانون بودجه سالانه"
+    ],
+    [
+      "development_plan_law",
+      "قانون برنامه توسعه"
+    ],
+    [
+      "regulation",
+      "آیین‌نامه"
+    ],
+    [
+      "bylaw",
+      "اساسنامه"
+    ],
+    [
+      "executive_regulation",
+      "آیین‌نامه اجرایی"
+    ],
+    [
+      "resolution",
+      "تصویب‌نامه"
+    ],
+    [
+      "circular",
+      "بخشنامه"
+    ],
+    [
+      "directive",
+      "دستورالعمل"
+    ],
+    [
+      "instruction",
+      "شیوه‌نامه و دستورالعمل اجرایی"
+    ],
+    [
+      "unified_procedure_ruling",
+      "رأی وحدت رویه"
+    ],
+    [
+      "administrative_court_general_board_ruling",
+      "رأی هیأت عمومی دیوان عدالت اداری"
+    ],
+    [
+      "advisory_opinion",
+      "نظریه مشورتی"
+    ],
+    [
+      "judicial_precedent",
+      "رأی قضایی و رویه"
+    ],
+    [
+      "treaty",
+      "عهدنامه و موافقت‌نامه"
+    ],
+    [
+      "parliamentary_rule",
+      "آیین‌نامه داخلی مجلس"
+    ],
+    [
+      "municipal_rule",
+      "مصوبات و مقررات محلی و شوراها"
+    ],
+    [
+      "professional_rule",
+      "مقررات حرفه‌ای و صنفی"
+    ],
+    [
+      "contract_template",
+      "نمونه قرارداد و سند غیرهنجاری"
+    ],
+    [
+      "other",
+      "سایر اسناد"
+    ]
+  ],
+  "authorities": [
+    "مجلس شورای اسلامی",
+    "مجلس شورای ملی (اسناد تاریخی)",
+    "هیأت وزیران",
+    "رئیس‌جمهور",
+    "وزارتخانه‌ها",
+    "شورای عالی و مراجع قانونی",
+    "دیوان عالی کشور",
+    "دیوان عدالت اداری",
+    "مراجع قضایی",
+    "بانک مرکزی",
+    "سازمان‌ها و نهادهای عمومی",
+    "شوراهای اسلامی و شهرداری‌ها",
+    "مراجع حرفه‌ای و صنفی",
+    "مراجع معاهده‌ای"
+  ],
+  "sourceTypes": [
+    "official_database",
+    "official_gazette",
+    "issuing_body",
+    "court",
+    "secondary",
+    "archive",
+    "other"
+  ],
+  "verificationLevels": [
+    "unverified",
+    "partially_verified",
+    "officially_verified"
+  ],
+  "legalStatuses": [
+    "in_force",
+    "amended",
+    "partially_repealed",
+    "repealed",
+    "suspended",
+    "expired",
+    "non_final",
+    "unknown"
+  ],
+  "relationTypes": [
+    "amends",
+    "amended_by",
+    "repeals",
+    "repealed_by",
+    "partially_repeals",
+    "implements",
+    "implemented_by",
+    "interprets",
+    "interpreted_by",
+    "supersedes",
+    "superseded_by",
+    "cites",
+    "related_to",
+    "conflicts_with",
+    "resolves_conflict"
+  ]
+}
