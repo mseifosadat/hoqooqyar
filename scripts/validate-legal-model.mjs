@@ -18,7 +18,7 @@ for (const key of ['adoptionDate','promulgationDate','publicationDate','effectiv
 if (!Array.isArray(seed.documents) || !seed.documents.length) throw new Error('Seed legal document bundle is empty');
 if (!app.includes('function norm(d){') || !app.includes('function warnings(d){')) throw new Error('App normalization/validation functions missing');
 if (!schema.properties.verificationEvents) throw new Error('Missing verification event schema');
-if (!app.includes('indexedDB.open(DB,2)')) throw new Error('IndexedDB v2 migration is missing');
+if (!app.includes('indexedDB.open(DB,3)')) throw new Error('IndexedDB v3 migration is missing');
 for (const store of ['provisions','versions','relations','sources','verificationEvents']) {
   if (!app.includes("'" + store + "'")) throw new Error('Missing normalized IndexedDB store: ' + store);
 }
