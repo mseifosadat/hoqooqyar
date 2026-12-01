@@ -27,13 +27,13 @@ function walk(dir) {
 }
 walk(root);
 function yamlValue(front, key) {
-  const match = front.match(new RegExp("^" + key + ":\\\\s*(.*)$", "m"));
+  const match = front.match(new RegExp("^" + key + ":\\s*(.*)$", "m"));
   return match ? match[1].trim().replace(/^['"]|['"]$/g, "") : null;
 }
 const docs = [];
 for (const file of files.slice(0, limit)) {
   const raw = fs.readFileSync(file, "utf8");
-  const match = raw.match(/^---\\s*\\n([\\s\\S]*?)\\n---\\s*\\n?/);
+  const match = raw.match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);
   if (!match) continue;
   const front = match[1];
   const body = raw.slice(match[0].length).trim();
@@ -43,7 +43,7 @@ for (const file of files.slice(0, limit)) {
   const date = yamlValue(front, "date");
   const identifier = yamlValue(front, "identifier");
   const status = yamlValue(front, "status");
-  const text = body.replace(/^#{1,6}\\s+/gm, "").replace(/\\r/g, "").trim();
+  const text = body.replace(/^#{1,6}\s+/gm, "").replace(/\r/g, "").trim();
   if (!text) continue;
   const types = { treaty: "treaty", regulation: "regulation", directive: "statute", decision: "international_instrument", law: "statute", constitution: "constitution", code: "code" };
   docs.push({
