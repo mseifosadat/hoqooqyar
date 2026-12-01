@@ -14,6 +14,6 @@ assert.equal(rows[0].label,'اصلاح می‌کند');
 assert.equal(rows[1].title,'قانون اصلاحی');
 assert.equal(rows[1].direction,'incoming');
 assert.equal(rows[0].verificationLevel,'officially_verified');
-assert.deepEqual(graph.describe(null,[law]),[]);
+assert.equal(graph.describe(null,[law]).length,0);
 assert.equal(graph.describe(law,[]).length,1);
 console.log('Legal graph tests passed: outgoing/incoming links, labels, verification metadata, missing targets.');
