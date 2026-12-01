@@ -26,6 +26,6 @@ for (const fn of ['backfillNormalizedData','replaceNormalizedRecord','hydrateDoc
   if (!app.includes('function ' + fn + '(') && !app.includes('async function ' + fn + '(')) throw new Error('Missing storage migration function: ' + fn);
 }
 if (!app.includes("format:'hoquqyar-backup-v3',schemaVersion:3")) throw new Error('Version 3 backup export is missing');
-if (!app.includes("p?.format==='hoquqyar-backup-v2'||p?.format==='hoquqyar-backup-v3'")) throw new Error('Backward-compatible backup import is missing');
+if (!app.includes("p.format==='hoquqyar-backup-v2'||p.format==='hoquqyar-backup-v3'")) throw new Error('Backward-compatible backup import is missing');
 if (!app.includes("previousEvents=(await all('verificationEvents')).filter(x=>x.documentId===d.id)")) throw new Error('Verification history preservation is missing');
 console.log('Hoqooqyar validation passed: legal schema, taxonomy, seed, IndexedDB v2 stores, migration, backup and app structure.');
