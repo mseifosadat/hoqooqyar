@@ -1,0 +1,21 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+
+const manifest=JSON.parse(fs.readFileSync("legal-monitoring/global/global-corpus-manifest.json","utf8"));
+const registry=JSON.parse(fs.readFileSync("legal-monitoring/global/source-registry.json","utf8"));
+const schema=JSON.parse(fs.readFileSync("legal-monitoring/schemas/global-legal-document.schema.json","utf8"));
+const importer=fs.readFileSync("scripts/build-jurisdiction-pack.mjs","utf8");
+assert.equal(manifest.corpusId,"hoqooqyar-global-legal-corpus");
+assert.ok(manifest.scope.internationalLaw && manifest.scope.domesticLaw);
+assert.ok(registry.sources.some(s=>s.sourceId==="SRC-EURLEX-CELLAR"));
+assert.ok(registry.sources.some(s=>s.sourceId==="SRC-UN-TREATIES"));
+assert.ok(registry.sources.some(s=>s.sourceId==="SRC-ILO-NORMLEX"));
+assert.ok(registry.sources.some(s=>s.sourceId==="SRC-WIPO-LEX"));
+assert.ok(schema.required.includes("jurisdiction"));
+assert.ok(schema.required.includes("language"));
+assert.ok(schema.properties.treatyStatusByParty);
+assert.ok(schema.properties.licensing);
+assert.match(importer,/--licence-reviewed/);
+assert.match(importer,/partially_verified/);
+assert.match(importer,/commercialUseAllowed: null/);
+console.log("Global corpus foundation tests passed.");
