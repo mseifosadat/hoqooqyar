@@ -15,6 +15,8 @@ jobs:
           node-version: 22
       - name: Check JavaScript syntax
         run: node --check app.js
+      - name: Storage migration regression tests
+        run: node scripts/test-storage-contract.mjs
       - name: Validate JSON and legal data model
         run: |
           node -e "JSON.parse(require('fs').readFileSync('legal-monitoring/schemas/legal-document.schema.json','utf8')); JSON.parse(require('fs').readFileSync('legal-monitoring/taxonomy/iranian-legal-document-types.json','utf8')); JSON.parse(require('fs').readFileSync('civil_code_tranche_01.json','utf8'));"
