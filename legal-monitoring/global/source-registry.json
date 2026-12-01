@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.0.0",
+  "sources": [
+    {
+      "sourceId": "SRC-EURLEX-CELLAR",
+      "name": "EUR-Lex / Publications Office Cellar",
+      "scope": "EU",
+      "url": "https://eur-lex.europa.eu/",
+      "authority": "official",
+      "machineAccess": "Cellar SPARQL and content negotiation",
+      "authenticityNote": "Official Journal electronic edition is authentic; consolidated texts are documentation tools.",
+      "reuse": "EU reuse policy; attribution required; verify current notice.",
+      "priority": 1
+    },
+    {
+      "sourceId": "SRC-UN-TREATIES",
+      "name": "United Nations Treaty Collection",
+      "scope": "UN",
+      "url": "https://treaties.un.org/",
+      "authority": "official",
+      "machineAccess": "Public portal; bulk/API terms to be confirmed",
+      "authenticityNote": "Official treaty status and depositary records.",
+      "reuse": "Review terms before bulk ingestion.",
+      "priority": 1
+    },
+    {
+      "sourceId": "SRC-UN-DIGITAL-LIBRARY",
+      "name": "United Nations Digital Library",
+      "scope": "UN",
+      "url": "https://digitallibrary.un.org/",
+      "authority": "official",
+      "machineAccess": "OAI-PMH and repository interfaces where available",
+      "authenticityNote": "Official UN documents and records.",
+      "reuse": "Check item-level rights.",
+      "priority": 1
+    },
+    {
+      "sourceId": "SRC-ILO-NORMLEX",
+      "name": "ILO NORMLEX",
+      "scope": "ILO",
+      "url": "https://normlex.ilo.org/",
+      "authority": "official",
+      "machineAccess": "Portal and downloadable records; confirm terms",
+      "authenticityNote": "Conventions, protocols, recommendations, ratifications and supervisory comments.",
+      "reuse": "Check ILO terms and item rights.",
+      "priority": 1
+    },
+    {
+      "sourceId": "SRC-WIPO-LEX",
+      "name": "WIPO Lex",
+      "scope": "WIPO",
+      "url": "https://www.wipo.int/wipolex/",
+      "authority": "official_curated_database",
+      "machineAccess": "Portal; no blanket bulk permission assumed",
+      "authenticityNote": "IP legislation, treaties and judgments.",
+      "reuse": "Check WIPO terms and source-country rights.",
+      "priority": 1
+    },
+    {
+      "sourceId": "SRC-ICJ",
+      "name": "International Court of Justice",
+      "scope": "ICJ",
+      "url": "https://www.icj-cij.org/",
+      "authority": "official",
+      "machineAccess": "Official website",
+      "authenticityNote": "Judgments, advisory opinions and orders.",
+      "reuse": "Check document-specific terms.",
+      "priority": 1
+    },
+    {
+      "sourceId": "SRC-ICC",
+      "name": "International Criminal Court",
+      "scope": "ICC",
+      "url": "https://www.icc-cpi.int/",
+      "authority": "official",
+      "machineAccess": "Official website",
+      "authenticityNote": "Judgments, decisions, Statute and Rules.",
+      "reuse": "Check document-specific terms.",
+      "priority": 1
+    },
+    {
+      "sourceId": "SRC-WTO",
+      "name": "WTO Documents Online",
+      "scope": "WTO",
+      "url": "https://docs.wto.org/",
+      "authority": "official",
+      "machineAccess": "Official document portal",
+      "authenticityNote": "Agreements, protocols, panel reports and dispute documents.",
+      "reuse": "Check WTO terms and document restrictions.",
+      "priority": 1
+    },
+    {
+      "sourceId": "SRC-COE-HUDOC",
+      "name": "Council of Europe HUDOC",
+      "scope": "COE",
+      "url": "https://hudoc.echr.coe.int/",
+      "authority": "official",
+      "machineAccess": "HUDOC search and API facilities",
+      "authenticityNote": "ECHR judgments, decisions and Committee of Ministers materials.",
+      "reuse": "Check commercial reuse and third-party translation rights.",
+      "priority": 1
+    },
+    {
+      "sourceId": "SRC-LAWCODEX",
+      "name": "LawCodex jurisdiction repositories",
+      "scope": "country-by-country",
+      "url": "https://github.com/LawCodex",
+      "authority": "secondary_mirror",
+      "machineAccess": "Git repositories",
+      "authenticityNote": "Discovery and structured Markdown mirrors; not official publication.",
+      "reuse": "Review each jurisdiction README; no global licence assumption.",
+      "priority": 2
+    },
+    {
+      "sourceId": "SRC-WORLDWIDELAW",
+      "name": "World Wide Law source collection scripts",
+      "scope": "110+ countries",
+      "url": "https://github.com/worldwidelaw/legal-sources",
+      "authority": "source_discovery_only",
+      "machineAccess": "Git repository collection scripts",
+      "authenticityNote": "Discovery scripts for official legal data sources.",
+      "reuse": "Scripts are discovery aids; source-specific terms govern content.",
+      "priority": 2
+    }
+  ]
+}
