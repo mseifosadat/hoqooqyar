@@ -1,0 +1,40 @@
+{
+  "corpusId": "hoqooqyar-global-legal-corpus",
+  "schemaVersion": "1.0.0",
+  "status": "foundation_and_ingestion_pipeline",
+  "scope": {
+    "jurisdictions": "all sovereign states plus supranational, subnational and disputed jurisdictions",
+    "internationalLaw": true,
+    "domesticLaw": true
+  },
+  "rules": [
+    "Repository presence does not mean jurisdiction coverage.",
+    "Every source records coverage, language, date range, licence and synchronization time.",
+    "Official texts and third-party mirrors remain distinct.",
+    "No document is officially_verified without direct comparison to its authoritative publisher.",
+    "Historical versions are immutable; amendments never overwrite prior text.",
+    "Commercial reuse is blocked until source-specific licence and terms are reviewed."
+  ],
+  "coverageLevels": [
+    "not_assessed",
+    "discovery_only",
+    "minimal",
+    "partial",
+    "substantial",
+    "full_official_source"
+  ],
+  "initialWorkstreams": [
+    "IR",
+    "EU",
+    "UN",
+    "ILO",
+    "WIPO",
+    "ICJ",
+    "ICC",
+    "WTO",
+    "COE"
+  ],
+  "jurisdictionModel": "ISO 3166-1 alpha-2 where applicable; dedicated codes for international organizations; subnational jurisdictions use parentJurisdictionId",
+  "generatedAt": "2026-12-01",
+  "documents": 0
+}
