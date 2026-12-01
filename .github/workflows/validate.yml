@@ -25,6 +25,10 @@ jobs:
         run: node legal-monitoring/ingest-core-corpus.mjs
       - name: Master corpus integrity contract
         run: node legal-monitoring/validate-master-corpus.mjs
+      - name: Global legal corpus foundation tests
+        run: node scripts/test-global-corpus.mjs
+      - name: Validate global legal data model
+        run: node -e "JSON.parse(require('fs').readFileSync('legal-monitoring/schemas/global-legal-document.schema.json','utf8')); JSON.parse(require('fs').readFileSync('legal-monitoring/global/global-corpus-manifest.json','utf8')); JSON.parse(require('fs').readFileSync('legal-monitoring/global/source-registry.json','utf8'));"
       - name: Validate JSON and legal data model
         run: |
           node -e "JSON.parse(require('fs').readFileSync('legal-monitoring/schemas/legal-document.schema.json','utf8')); JSON.parse(require('fs').readFileSync('legal-monitoring/taxonomy/iranian-legal-document-types.json','utf8')); JSON.parse(require('fs').readFileSync('civil_code_tranche_01.json','utf8'));"
