@@ -1,0 +1,81 @@
+{
+  "corpusId": "ir-core-laws-master",
+  "schemaVersion": "1.0.0",
+  "status": "ingestion_in_progress",
+  "policy": {
+    "officialSourcePriority": [
+      "روزنامه رسمی جمهوری اسلامی ایران",
+      "سامانه ملی قوانین و مقررات جمهوری اسلامی ایران",
+      "مرجع صادرکننده رسمی"
+    ],
+    "secondarySources": "فقط برای کشف/مقایسه؛ مبنای officially_verified نیستند.",
+    "historicalVersions": "هر اصلاح/الحاق به‌عنوان نسخه مستقل نگهداری می‌شود و متن قبلی حذف نمی‌شود.",
+    "validity": "وضعیت جاری فقط پس از تطبیق منبع رسمی ثبت می‌شود.",
+    "relationships": "اصلاح، الحاق، نسخ، نسخ جزئی، اجرا، تفسیر و استناد با منبع و سطح راستی‌آزمایی ثبت می‌شوند."
+  },
+  "documentFamilies": [
+    {
+      "familyId": "constitution",
+      "title": "قانون اساسی جمهوری اسلامی ایران",
+      "priority": 1
+    },
+    {
+      "familyId": "civil",
+      "title": "قانون مدنی",
+      "priority": 2
+    },
+    {
+      "familyId": "commercial",
+      "title": "قانون تجارت و قوانین تجاری مادر",
+      "priority": 3
+    },
+    {
+      "familyId": "civil-procedure",
+      "title": "قوانین آیین دادرسی مدنی",
+      "priority": 4
+    },
+    {
+      "familyId": "penal",
+      "title": "قوانین کیفری مادر",
+      "priority": 5
+    },
+    {
+      "familyId": "criminal-procedure",
+      "title": "قوانین آیین دادرسی کیفری",
+      "priority": 6
+    },
+    {
+      "familyId": "family",
+      "title": "قوانین خانواده مادر",
+      "priority": 7
+    },
+    {
+      "familyId": "labor",
+      "title": "قانون کار و مقررات مادر کار",
+      "priority": 8
+    },
+    {
+      "familyId": "administrative",
+      "title": "قوانین اداری و دیوان عدالت اداری",
+      "priority": 9
+    },
+    {
+      "familyId": "tax",
+      "title": "قوانین مالیاتی مادر",
+      "priority": 10
+    },
+    {
+      "familyId": "companies",
+      "title": "قوانین شرکت‌ها و ثبت",
+      "priority": 11
+    },
+    {
+      "familyId": "public-finance",
+      "title": "قوانین مالی و محاسبات عمومی",
+      "priority": 12
+    }
+  ],
+  "extractionQueue": [],
+  "relations": [],
+  "sourceRegistry": []
+}
