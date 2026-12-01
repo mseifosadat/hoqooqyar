@@ -375,16 +375,57 @@
       "description": "Append-only record of verification and source-check events.",
       "items": {
         "type": "object",
-        "required": ["eventType", "occurredAt"],
+        "required": [
+          "eventType",
+          "occurredAt"
+        ],
         "properties": {
-          "id": {"type": "string"},
-          "eventType": {"type": "string", "enum": ["created", "source_checked", "text_compared", "status_reviewed", "verification_upgraded", "verification_downgraded", "correction_recorded"]},
-          "occurredAt": {"type": "string", "format": "date-time"},
-          "actor": {"type": ["string", "null"]},
-          "note": {"type": "string"},
-          "sourceIds": {"type": "array", "items": {"type": "string"}},
-          "previousLevel": {"type": ["string", "null"]},
-          "newLevel": {"type": ["string", "null"]}
+          "id": {
+            "type": "string"
+          },
+          "eventType": {
+            "type": "string",
+            "enum": [
+              "created",
+              "source_checked",
+              "text_compared",
+              "status_reviewed",
+              "verification_upgraded",
+              "verification_downgraded",
+              "correction_recorded"
+            ]
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "actor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": "string"
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "previousLevel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "newLevel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
         },
         "additionalProperties": true
       }
@@ -415,7 +456,16 @@
               "cites",
               "related_to",
               "conflicts_with",
-              "resolves_conflict"
+              "resolves_conflict",
+              "affirmed",
+              "followed",
+              "applied",
+              "distinguished",
+              "questioned",
+              "overruled",
+              "reversed",
+              "overruled_in_part",
+              "criticized"
             ]
           },
           "targetDocumentId": {
@@ -444,6 +494,46 @@
               "partially_verified",
               "officially_verified"
             ]
+          },
+          "treatment": {
+            "type": "string",
+            "enum": [
+              "positive",
+              "negative",
+              "neutral",
+              "procedural",
+              "unknown"
+            ],
+            "description": "Editorial or reviewed treatment classification; not a legal conclusion by itself."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "whole_document",
+              "provision",
+              "legal_point",
+              "unknown"
+            ],
+            "default": "unknown"
+          },
+          "sourceId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Evidence source supporting this relationship."
+          },
+          "reviewedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
           }
         },
         "additionalProperties": true
