@@ -1,0 +1,123 @@
+{
+  "corpusId": "ir-core-laws-01b",
+  "schemaVersion": "1.0.0",
+  "extractionMode": "seed-tranche",
+  "documents": [
+    {
+      "id": "IR-LAW-CIVIL-PROCEDURE-1379",
+      "title": "قانون آیین دادرسی دادگاه‌های عمومی و انقلاب (در امور مدنی)",
+      "documentType": "law",
+      "adoptionDate": "2000-04-10",
+      "jurisdiction": "IR",
+      "issuingAuthority": "مجلس شورای اسلامی",
+      "legalStatus": "in_force",
+      "validity": {
+        "status": "needs_verification",
+        "temporalNotes": "وضعیت اصلاحات و الحاقات باید با منبع رسمی نهایی تطبیق شود."
+      },
+      "verification": {
+        "level": "partially_verified",
+        "basis": "متن نمونه از منبع حقوقی عمومی؛ تأیید مستقیم منبع رسمی هنوز انجام نشده است.",
+        "sourcesChecked": [
+          "turn833657search48",
+          "turn833657search3"
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "SRC-IRANIANLEGAL-CIVIL-PROC",
+          "name": "Iranian Legal – قانون آیین دادرسی مدنی",
+          "authority": "پایگاه حقوقی غیردولتی",
+          "url": "https://iranianlegal.ca/wp-content/uploads/2025/02/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A2%DB%8C%DB%8C%D9%86-%D8%AF%D8%A7%D8%AF%D8%B1%D8%B3%DB%8C-%D8%AF%D8%B1-%D8%A7%D9%85%D9%88%D8%B1-%D9%85%D8%AF%D9%86%DB%8C.pdf",
+          "sourceType": "secondary",
+          "reliabilityNote": "Seed only."
+        }
+      ],
+      "text": "ماده ۱ - آیین دادرسی مدنی، مجموعه اصول و مقرراتی است که در مقام رسیدگی به امور حسبی و کلیه دعاوی مدنی و بازرگانی در دادگاه‌های عمومی، انقلاب، تجدیدنظر، دیوان عالی کشور و سایر مراجع به کار می‌رود.\nماده ۲ - هیچ دادگاهی نمی‌تواند به دعوایی رسیدگی کند مگر اینکه شخص یا اشخاص ذی‌نفع یا وکیل یا قائم‌مقام یا نماینده قانونی آنان رسیدگی را برابر قانون درخواست نموده باشند.\nماده ۳ - قضات دادگاه‌ها موظفند موافق قوانین به دعاوی رسیدگی کرده و حکم مقتضی صادر کنند.",
+      "provisions": [
+        {
+          "id": "IR-LAW-CIVIL-PROCEDURE-1379-A1",
+          "kind": "article",
+          "number": "1",
+          "text": "آیین دادرسی مدنی، مجموعه اصول و مقرراتی است که در مقام رسیدگی به امور حسبی و کلیه دعاوی مدنی و بازرگانی در دادگاه‌های عمومی، انقلاب، تجدیدنظر، دیوان عالی کشور و سایر مراجع به کار می‌رود.",
+          "status": "in_force",
+          "sourceLocator": "ماده ۱"
+        },
+        {
+          "id": "IR-LAW-CIVIL-PROCEDURE-1379-A2",
+          "kind": "article",
+          "number": "2",
+          "text": "هیچ دادگاهی نمی‌تواند به دعوایی رسیدگی کند مگر اینکه شخص یا اشخاص ذی‌نفع یا وکیل یا قائم‌مقام یا نماینده قانونی آنان رسیدگی را برابر قانون درخواست نموده باشند.",
+          "status": "in_force",
+          "sourceLocator": "ماده ۲"
+        },
+        {
+          "id": "IR-LAW-CIVIL-PROCEDURE-1379-A3",
+          "kind": "article",
+          "number": "3",
+          "text": "قضات دادگاه‌ها موظفند موافق قوانین به دعاوی رسیدگی کرده و حکم مقتضی صادر کنند.",
+          "status": "in_force",
+          "sourceLocator": "ماده ۳"
+        }
+      ]
+    },
+    {
+      "id": "IR-LAW-ISLAMIC-PENAL-1392",
+      "title": "قانون مجازات اسلامی",
+      "documentType": "law",
+      "adoptionDate": "2013-04-21",
+      "jurisdiction": "IR",
+      "issuingAuthority": "مجلس شورای اسلامی",
+      "legalStatus": "in_force",
+      "validity": {
+        "status": "needs_verification",
+        "temporalNotes": "این رکورد برای ساختارگذاری اولیه است و باید نسخه جاری و اصلاحات بعدی جداگانه بررسی شود."
+      },
+      "verification": {
+        "level": "partially_verified",
+        "basis": "متن نمونه قانون از منابع حقوقی عمومی؛ تأیید مستقیم منبع رسمی هنوز انجام نشده است.",
+        "sourcesChecked": [
+          "turn833657search49",
+          "turn833657search2"
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "SRC-IRANIANLEGAL-PENAL",
+          "name": "Iranian Legal – قانون مجازات اسلامی",
+          "authority": "پایگاه حقوقی غیردولتی",
+          "url": "https://iranianlegal.ca/wp-content/uploads/2025/02/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D9%85%D8%AC%D8%A7%D8%B2%D8%A7%D8%AA-%DB%B9%DB%B2.pdf",
+          "sourceType": "secondary",
+          "reliabilityNote": "Seed only."
+        }
+      ],
+      "text": "ماده ۱ - قانون مجازات اسلامی مشتمل بر جرائم و مجازات‌های حدود، قصاص، دیات و تعزیرات، اقدامات تأمینی و تربیتی، شرایط و موانع مسئولیت کیفری و قواعد حاکم بر آنها است.\nماده ۲ - هر رفتاری اعم از فعل یا ترک فعل که در قانون برای آن مجازات تعیین شده است جرم محسوب می‌شود.\nماده ۳ - قوانین جزایی ایران درباره کلیه اشخاصی که در قلمرو حاکمیت زمینی، دریایی و هوایی جمهوری اسلامی ایران مرتکب جرم شوند اعمال می‌شود مگر آنکه به موجب قانون ترتیب دیگری مقرر شده باشد.",
+      "provisions": [
+        {
+          "id": "IR-LAW-ISLAMIC-PENAL-1392-A1",
+          "kind": "article",
+          "number": "1",
+          "text": "قانون مجازات اسلامی مشتمل بر جرائم و مجازات‌های حدود، قصاص، دیات و تعزیرات، اقدامات تأمینی و تربیتی، شرایط و موانع مسئولیت کیفری و قواعد حاکم بر آنها است.",
+          "status": "in_force",
+          "sourceLocator": "ماده ۱"
+        },
+        {
+          "id": "IR-LAW-ISLAMIC-PENAL-1392-A2",
+          "kind": "article",
+          "number": "2",
+          "text": "هر رفتاری اعم از فعل یا ترک فعل که در قانون برای آن مجازات تعیین شده است جرم محسوب می‌شود.",
+          "status": "in_force",
+          "sourceLocator": "ماده ۲"
+        },
+        {
+          "id": "IR-LAW-ISLAMIC-PENAL-1392-A3",
+          "kind": "article",
+          "number": "3",
+          "text": "قوانین جزایی ایران درباره کلیه اشخاصی که در قلمرو حاکمیت زمینی، دریایی و هوایی جمهوری اسلامی ایران مرتکب جرم شوند اعمال می‌شود مگر آنکه به موجب قانون ترتیب دیگری مقرر شده باشد.",
+          "status": "in_force",
+          "sourceLocator": "ماده ۳"
+        }
+      ]
+    }
+  ]
+}
