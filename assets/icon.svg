@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#172b4d"/><path d="M64 20 95 35v25c0 23-13 39-31 49C46 99 33 83 33 60V35z" fill="none" stroke="#a9c8ef" stroke-width="5"/><text x="64" y="79" font-size="48" text-anchor="middle" fill="#fff" font-family="sans-serif">ح</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<rect width="128" height="128" rx="28" fill="#174C43"/>
+<path d="M64 17 101 34v27c0 25-15 42-37 53C42 103 27 86 27 61V34z" fill="#F6F5EF" opacity=".10"/>
+<path d="M64 23 95 37v23c0 21-12 36-31 47C45 96 33 81 33 60V37z" fill="none" stroke="#8BAF9B" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M64 39v43M45 51h38M48 51 39 69h18L48 51zm32 0-9 18h18L80 51z" fill="none" stroke="#F6F5EF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54 88h20" stroke="#B99A62" stroke-width="4" stroke-linecap="round"/>
+</svg>
