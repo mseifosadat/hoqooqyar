@@ -1,0 +1,182 @@
+{
+  "corpusId": "ir-core-laws-01",
+  "schemaVersion": "1.0.0",
+  "extractionMode": "seed-tranche",
+  "note": "این بسته آغازین است؛ تا زمان تطبیق مستقیم با منبع رسمی، وضعیت اسناد partially_verified/needs_verification باقی می‌ماند.",
+  "documents": [
+    {
+      "id": "IR-LAW-CIVIL-1307",
+      "title": "قانون مدنی",
+      "documentType": "law",
+      "documentNumber": null,
+      "adoptionDate": "1928-05-07",
+      "jurisdiction": "IR",
+      "issuingAuthority": "مجلس شورای ملی",
+      "legalStatus": "in_force",
+      "validity": {
+        "status": "needs_verification",
+        "validFrom": null,
+        "validTo": null,
+        "temporalNotes": "متن تنقیح‌شده باید با منبع رسمی تطبیق شود."
+      },
+      "verification": {
+        "level": "partially_verified",
+        "verifiedAt": null,
+        "verifiedBy": "Hoqooqyar ingestion pipeline",
+        "basis": "متن نمونه و تاریخ تصویب از منابع حقوقی عمومی؛ تأیید نهایی منبع رسمی هنوز انجام نشده است.",
+        "sourcesChecked": [
+          "turn833657search1",
+          "turn833657search11"
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "SRC-ADLIO-CIVIL",
+          "name": "Adlio – قانون مدنی",
+          "authority": "پایگاه حقوقی غیردولتی",
+          "url": "https://adlio.ir/law/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D9%85%D8%AF%D9%86%DB%8C-%D9%85%D8%B5%D9%88%D8%A8-1307-02-18/",
+          "sourceType": "secondary",
+          "retrievedAt": null,
+          "reliabilityNote": "صرفاً برای seed؛ منبع نهایی باید رسمی باشد."
+        }
+      ],
+      "text": "ماده ۱ - مصوبات مجلس شورای اسلامی و نتیجه همه‌پرسی پس از طی مراحل قانونی به رئیس‌جمهور ابلاغ می‌شود.\nماده ۲ - قوانین پانزده روز پس از انتشار در سراسر کشور لازم‌الاجرا است مگر آنکه در خود قانون ترتیب خاصی مقرر شده باشد.",
+      "provisions": [
+        {
+          "id": "IR-LAW-CIVIL-1307-A1",
+          "kind": "article",
+          "number": "1",
+          "title": null,
+          "text": "مصوبات مجلس شورای اسلامی و نتیجه همه‌پرسی پس از طی مراحل قانونی به رئیس‌جمهور ابلاغ می‌شود.",
+          "status": "in_force",
+          "sourceLocator": "ماده ۱"
+        },
+        {
+          "id": "IR-LAW-CIVIL-1307-A2",
+          "kind": "article",
+          "number": "2",
+          "title": null,
+          "text": "قوانین پانزده روز پس از انتشار در سراسر کشور لازم‌الاجرا است مگر آنکه در خود قانون ترتیب خاصی مقرر شده باشد.",
+          "status": "in_force",
+          "sourceLocator": "ماده ۲"
+        }
+      ]
+    },
+    {
+      "id": "IR-LAW-COMMERCIAL-1311",
+      "title": "قانون تجارت",
+      "documentType": "law",
+      "documentNumber": null,
+      "adoptionDate": "1932-05-03",
+      "jurisdiction": "IR",
+      "issuingAuthority": "کمیسیون قوانین عدلیه",
+      "legalStatus": "in_force",
+      "validity": {
+        "status": "needs_verification",
+        "validFrom": null,
+        "validTo": null,
+        "temporalNotes": "قانون تجارت دارای اصلاحات و قوانین مکمل متعدد است."
+      },
+      "verification": {
+        "level": "partially_verified",
+        "verifiedAt": null,
+        "verifiedBy": "Hoqooqyar ingestion pipeline",
+        "basis": "متن نمونه و تاریخ تصویب از منابع حقوقی عمومی؛ تأیید نهایی منبع رسمی هنوز انجام نشده است.",
+        "sourcesChecked": [
+          "turn586817search0",
+          "turn586817search3"
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "SRC-ADLIO-COMMERCIAL",
+          "name": "Adlio – قانون تجارت",
+          "authority": "پایگاه حقوقی غیردولتی",
+          "url": "https://adlio.ir/law/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%AA%D8%AC%D8%A7%D8%B1%D8%AA-%D9%85%D8%B5%D9%88%D8%A8-1311-02-13/",
+          "sourceType": "secondary",
+          "retrievedAt": null,
+          "reliabilityNote": "صرفاً برای seed؛ منبع نهایی باید رسمی باشد."
+        }
+      ],
+      "text": "ماده ۱ - تاجر کسی است که شغل معمولی خود را معاملات تجارتی قرار بدهد.\nماده ۲ - معاملات تجارتی از قرار ذیل است: ۱) خرید یا تحصیل هر نوع مال منقول به قصد فروش یا اجاره؛ ۲) تصدی به حمل و نقل از راه خشکی یا آب یا هوا؛ ۳) عملیات دلالی یا حق‌العمل‌کاری و عاملی؛ ۴) تأسیس و به کار انداختن کارخانه مشروط بر اینکه برای رفع حوائج شخصی نباشد.",
+      "provisions": [
+        {
+          "id": "IR-LAW-COMMERCIAL-1311-A1",
+          "kind": "article",
+          "number": "1",
+          "title": null,
+          "text": "تاجر کسی است که شغل معمولی خود را معاملات تجارتی قرار بدهد.",
+          "status": "in_force",
+          "sourceLocator": "ماده ۱"
+        },
+        {
+          "id": "IR-LAW-COMMERCIAL-1311-A2",
+          "kind": "article",
+          "number": "2",
+          "title": null,
+          "text": "معاملات تجارتی از قرار ذیل است: ۱) خرید یا تحصیل هر نوع مال منقول به قصد فروش یا اجاره؛ ۲) تصدی به حمل و نقل از راه خشکی یا آب یا هوا؛ ۳) عملیات دلالی یا حق‌العمل‌کاری و عاملی؛ ۴) تأسیس و به کار انداختن کارخانه مشروط بر اینکه برای رفع حوائج شخصی نباشد.",
+          "status": "in_force",
+          "sourceLocator": "ماده ۲"
+        }
+      ]
+    },
+    {
+      "id": "IR-CONSTITUTION-1358",
+      "title": "قانون اساسی جمهوری اسلامی ایران",
+      "documentType": "constitution",
+      "documentNumber": null,
+      "adoptionDate": "1979-12-03",
+      "jurisdiction": "IR",
+      "issuingAuthority": "مجلس خبرگان قانون اساسی",
+      "legalStatus": "in_force",
+      "validity": {
+        "status": "needs_verification",
+        "validFrom": null,
+        "validTo": null,
+        "temporalNotes": "اصلاحات ۱۳۶۸ باید به‌صورت نسخه تاریخی جداگانه مدل شود."
+      },
+      "verification": {
+        "level": "partially_verified",
+        "verifiedAt": null,
+        "verifiedBy": "Hoqooqyar ingestion pipeline",
+        "basis": "متن نمونه از منابع حقوقی عمومی؛ تأیید نهایی منبع رسمی هنوز انجام نشده است.",
+        "sourcesChecked": [
+          "turn586817search9",
+          "turn586817search13"
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "SRC-ADLIO-CONSTITUTION",
+          "name": "Adlio – قانون اساسی",
+          "authority": "پایگاه حقوقی غیردولتی",
+          "url": "https://adlio.ir/law/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%B3%D8%A7%D8%B3%DB%8C-%D8%AC%D9%85%D9%87%D9%88%D8%B1%DB%8C-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D9%85%D8%B5%D9%88%D8%A8-1358-0/",
+          "sourceType": "secondary",
+          "retrievedAt": null,
+          "reliabilityNote": "صرفاً برای seed؛ منبع نهایی باید رسمی باشد."
+        }
+      ],
+      "text": "اصل ۱ - حکومت ایران جمهوری اسلامی است که ملت ایران، بر اساس اعتقاد دیرینه‌اش به حکومت حق و عدل قرآن، در پی انقلاب اسلامی پیروزمند خود به آن رأی مثبت داد.\nاصل ۲ - جمهوری اسلامی، نظامی است بر پایه ایمان به خدای یکتا و اختصاص حاکمیت و تشریع به او و لزوم تسلیم در برابر امر او.",
+      "provisions": [
+        {
+          "id": "IR-CONSTITUTION-1358-A1",
+          "kind": "article",
+          "number": "1",
+          "title": "اصل اول",
+          "text": "حکومت ایران جمهوری اسلامی است که ملت ایران، بر اساس اعتقاد دیرینه‌اش به حکومت حق و عدل قرآن، در پی انقلاب اسلامی پیروزمند خود به آن رأی مثبت داد.",
+          "status": "in_force",
+          "sourceLocator": "اصل ۱"
+        },
+        {
+          "id": "IR-CONSTITUTION-1358-A2",
+          "kind": "article",
+          "number": "2",
+          "title": "اصل دوم",
+          "text": "جمهوری اسلامی، نظامی است بر پایه ایمان به خدای یکتا و اختصاص حاکمیت و تشریع به او و لزوم تسلیم در برابر امر او.",
+          "status": "in_force",
+          "sourceLocator": "اصل ۲"
+        }
+      ]
+    }
+  ]
+}
