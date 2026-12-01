@@ -1,7 +1,7 @@
 {
   "corpusId": "hoqooqyar-global-legal-corpus",
   "schemaVersion": "1.0.0",
-  "status": "foundation_and_ingestion_pipeline",
+  "status": "initial_data_imported_global_ingestion_in_progress",
   "scope": {
     "jurisdictions": "all sovereign states plus supranational, subnational and disputed jurisdictions",
     "internationalLaw": true,
@@ -36,5 +36,29 @@
   ],
   "jurisdictionModel": "ISO 3166-1 alpha-2 where applicable; dedicated codes for international organizations; subnational jurisdictions use parentJurisdictionId",
   "generatedAt": "2026-12-01",
-  "documents": 0
+  "documents": 4,
+  "coverage": [
+    {
+      "jurisdiction": "EU",
+      "level": "minimal",
+      "documentCount": 4,
+      "scope": "Foundational EU treaties in English",
+      "lastImportedAt": "2026-12-01",
+      "officialVerification": "pending",
+      "notes": "Selected core treaties only; not full EU acquis."
+    },
+    {
+      "jurisdiction": "UN",
+      "level": "discovery_only",
+      "documentCount": 0,
+      "scope": "Treaties, resolutions and official documents",
+      "officialVerification": "not_started"
+    },
+    {
+      "jurisdiction": "IR",
+      "level": "partial",
+      "documentCount": null,
+      "scope": "Separate Iranian corpus; count managed by Iranian master manifest"
+    }
+  ]
 }
