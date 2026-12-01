@@ -19,6 +19,10 @@ jobs:
         run: node scripts/test-storage-contract.mjs
       - name: Legal knowledge graph regression tests
         run: node scripts/test-legal-graph.mjs
+      - name: Core corpus ingestion regression tests
+        run: node scripts/test-core-corpus.mjs
+      - name: Core corpus ingestion contract
+        run: node legal-monitoring/ingest-core-corpus.mjs
       - name: Validate JSON and legal data model
         run: |
           node -e "JSON.parse(require('fs').readFileSync('legal-monitoring/schemas/legal-document.schema.json','utf8')); JSON.parse(require('fs').readFileSync('legal-monitoring/taxonomy/iranian-legal-document-types.json','utf8')); JSON.parse(require('fs').readFileSync('civil_code_tranche_01.json','utf8'));"
