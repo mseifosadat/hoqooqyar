@@ -44,6 +44,8 @@ for (const file of files.slice(0, limit)) {
   const identifier = yamlValue(front, "identifier");
   const status = yamlValue(front, "status");
   const text = body.replace(/^#{1,6}\s+/gm, "").replace(/\r/g, "").trim();
+  const relativeParts = path.relative(root, file).split(path.sep);
+  const language = /^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(relativeParts[0]) ? relativeParts[0] : "und";
   if (!text) continue;
   const types = { treaty: "treaty", regulation: "regulation", directive: "statute", decision: "international_instrument", law: "statute", constitution: "constitution", code: "code" };
   docs.push({
@@ -51,10 +53,10 @@ for (const file of files.slice(0, limit)) {
     title,
     documentType: types[type] || "other",
     jurisdiction: code.toUpperCase(),
-    language: "en",
+    language,
     identifier,
     adoptionDate: date,
-    legalStatus: status === "in_force" ? "in_force" : "unknown",
+    legalStatus: ["in_force", "in-force", "in force"].includes(String(status || "").toLowerCase()) ? "in_force" : "unknown",
     text,
     provisions: [],
     sources: [{ name: "LawCodex mirror; original source linked", url: source || "https://github.com/LawCodex/" + code, sourceType: "secondary_mirror", authorityLevel: "secondary", licence: null }],
