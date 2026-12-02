@@ -23,6 +23,10 @@ jobs:
         run: node scripts/test-legal-graph.mjs
       - name: Core corpus ingestion regression tests
         run: node scripts/test-core-corpus.mjs
+      - name: Build generated Iranian core corpus
+        run: node scripts/build-core-corpus.mjs
+      - name: Test generated Iranian core corpus
+        run: node scripts/test-core-corpus-builder.mjs
       - name: Core corpus ingestion contract
         run: node legal-monitoring/ingest-core-corpus.mjs
       - name: Master corpus integrity contract
