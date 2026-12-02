@@ -23,6 +23,20 @@ for (const d of docs) {
     if (!r.targetDocumentId) errors.push("relation without target: " + d.id);
   }
 }
+
+const generatedPath = path.join(dir, "generated", "core-laws.json");
+if (fs.existsSync(generatedPath)) {
+  const generated = JSON.parse(fs.readFileSync(generatedPath, "utf8"));
+  if (generated.status !== "secondary_source_ingested_pending_official_verification") errors.push("generated corpus has unexpected verification status");
+  const generatedIds = new Set();
+  for (const d of generated.documents ?? []) {
+    if (generatedIds.has(d.id)) errors.push("duplicate generated document id: " + d.id);
+    generatedIds.add(d.id);
+    if (d.verification?.level !== "partially_verified") errors.push("generated document is not explicitly partially_verified: " + d.id);
+    if (!d.sources?.some(s => s.sourceId === "SRC-LEXIFINA-IRAN-LAW")) errors.push("generated document missing upstream provenance: " + d.id);
+  }
+}
+
 if (!manifest.documentFamilies?.length) errors.push("no document families");
 if (errors.length) throw new Error(errors.join("\n"));
 
@@ -30,6 +44,7 @@ console.log(JSON.stringify({
   status:"ok",
   corpusFiles:files.length,
   documents:docs.length,
+  generatedCorpus:fs.existsSync(generatedPath),
   families:manifest.documentFamilies.length,
   message:"Master corpus contract passed; no destructive overwrite is performed."
 },null,2));
