@@ -21,6 +21,8 @@ jobs:
         run: node scripts/test-storage-contract.mjs
       - name: Legal knowledge graph regression tests
         run: node scripts/test-legal-graph.mjs
+      - name: Indexed legal search regression tests
+        run: node scripts/test-legal-search.mjs
       - name: Core corpus ingestion regression tests
         run: node scripts/test-core-corpus.mjs
       - name: Build generated Iranian core corpus
