@@ -13,8 +13,8 @@ const docs=[
 ];
 const index=engine.build(docs);
 assert.equal(index.size,2);
-assert.deepEqual(engine.query(index,"قرارداد").map(x=>x.id),["civil"]);
+assert.equal(JSON.stringify(engine.query(index,"قرارداد").map(x=>x.id)),JSON.stringify(["civil"]));
 assert.equal(engine.query(index,"ماده ۱۰")[0].id,"civil");
 assert.equal(engine.query(index,"کار")[0].id,"labor");
-assert.deepEqual(engine.query(index,"").map(x=>x.id),["civil","labor"]);
+assert.equal(JSON.stringify(engine.query(index,"").map(x=>x.id)),JSON.stringify(["civil","labor"]));
 console.log("Indexed legal search tests passed");
