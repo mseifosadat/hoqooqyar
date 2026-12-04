@@ -55,26 +55,26 @@ for (const file of files) {
   const n=articleNo(file);
   if (n===null) continue;
   const key=family.id+"::"+titleFrom(rel);
-  if (!grouped.has(key)) grouped.set(key,{family,...family,title:titleFrom(rel),items:[]});
+  if (!grouped.has(key)) grouped.set(key,{familyId:family.id,priority:family.priority,title:titleFrom(rel),items:[]});
   grouped.get(key).items.push({n,text:readArticle(file),path:rel});
 }
 const documents=[];
 for (const g of grouped.values()) {
   g.items.sort((a,b)=>a.n-b.n);
   const provisions=g.items.map(x=>({
-    id:"UP-"+g.family.id+"-"+String(x.n).padStart(4,"0"),
+    id:"UP-"+g.familyId+"-"+String(x.n).padStart(4,"0"),
     kind:"article",
     number:String(x.n),
     title:null,
     text:x.text,
     status:"unknown",
-    sourceLocator:g.id==="constitution" ? "اصل "+x.n : "ماده "+x.n
+    sourceLocator:g.familyId==="constitution" ? "اصل "+x.n : "ماده "+x.n
   }));
   documents.push({
-    id:"IR-"+g.family.toUpperCase()+"-CURRENT",
-    familyId:g.family,
+    id:"IR-"+g.familyId.toUpperCase()+"-CURRENT",
+    familyId:g.familyId,
     title:g.title.replaceAll("-"," "),
-    documentType:g.family==="constitution"?"constitution":"law",
+    documentType:g.familyId==="constitution"?"constitution":"law",
     legalStatus:"unknown",
     validity:{status:"needs_verification",validFrom:null,validTo:null,temporalNotes:"وضعیت جاری باید با منبع رسمی تطبیق شود."},
     verification:{level:"partially_verified",verifiedAt:null,verifiedBy:"Hoqooqyar corpus builder",basis:"متن از مخزن عمومی Lexifina/iran-law؛ officially_verified نیست.",sourcesChecked:["https://github.com/lexifina/iran-law"]},
