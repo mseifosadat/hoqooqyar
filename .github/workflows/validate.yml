@@ -33,6 +33,8 @@ jobs:
         run: node legal-monitoring/ingest-core-corpus.mjs
       - name: Master corpus integrity contract
         run: node legal-monitoring/validate-master-corpus.mjs
+      - name: Master corpus coverage manifest tests
+        run: node scripts/test-master-manifest.mjs
       - name: Global legal corpus foundation tests
         run: node scripts/test-global-corpus.mjs
       - name: Validate global legal data model
