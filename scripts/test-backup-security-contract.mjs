@@ -19,7 +19,7 @@ assert.match(app, /rel="noopener"/);
 for (const store of ['provisions','versions','relations','sources','verificationEvents']) {
   assert.match(app, new RegExp(store));
 }
-assert.match(app, /verificationEvents:\[\]/);
+assert.match(app, /verificationEvents:Array\.isArray\(d\.verificationEvents\)/);
 assert.match(app, /normalized,audit:audits/);
 
 console.log('Backup and import security contract tests passed');
