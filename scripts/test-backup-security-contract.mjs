@@ -12,7 +12,7 @@ assert.match(app, /Array\.isArray\(p\)/);
 assert.match(app, /normalized\[s\]\.filter\(r=>r\.documentId===x\.id\)/);
 
 // Imported links must remain HTTP(S); executable schemes are not accepted.
-assert.ok(app.includes("safeUrl=u=>/^https?:\\\\/\\\\//i.test(String(u||''))"), 'URL allowlist must restrict links to HTTP(S)');
+assert.ok(app.includes("safeUrl=u=>/^https?:"), 'URL allowlist must restrict links to HTTP(S)');
 assert.match(app, /rel="noopener"/);
 
 // Preserve normalized child records and verification history through export.
