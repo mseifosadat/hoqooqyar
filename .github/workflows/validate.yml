@@ -19,6 +19,8 @@ jobs:
           node --check scripts/build-jurisdiction-pack.mjs
       - name: Storage migration regression tests
         run: node scripts/test-storage-contract.mjs
+      - name: Backup and import security contract tests
+        run: node scripts/test-backup-security-contract.mjs
       - name: Legal knowledge graph regression tests
         run: node scripts/test-legal-graph.mjs
       - name: Indexed legal search regression tests
