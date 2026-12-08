@@ -21,5 +21,9 @@ for (const store of ['provisions','versions','relations','sources','verification
 }
 assert.match(app, /verificationEvents:Array\.isArray\(d\.verificationEvents\)/);
 assert.match(app, /normalized,audit:audits/);
+assert.match(app, /async function importAuditHistory\(rows\)/);
+assert.match(app, /isBackup\?await importAuditHistory\(p\.audit\):0/);
+assert.match(app, /s\.add\(record\)/);
+assert.match(app, /Number\.isNaN\(Date\.parse\(row\.at\)\)/);
 
 console.log('Backup and import security contract tests passed');
