@@ -34,15 +34,24 @@ function renderBank(){const bad=docs.filter(d=>warnings(d).length);$('validation
 function renderJurisdictionFilter(){const el=$('jurisdictionFilter');if(!el)return;const selected=el.value;const labels={IR:'ایران',EU:'اتحادیه اروپا',UN:'سازمان ملل',ILO:'سازمان بین‌المللی کار',WIPO:'سازمان جهانی مالکیت فکری',WTO:'سازمان تجارت جهانی',ICJ:'دیوان بین‌المللی دادگستری',ICC:'دیوان کیفری بین‌المللی',COE:'شورای اروپا'};const codes=[...new Set(docs.map(d=>String(d.jurisdiction||'IR').toUpperCase()))].sort();el.innerHTML='<option value="">همه قلمروها</option>'+codes.map(code=>'<option value="'+esc(code)+'">'+esc(labels[code]||code)+'</option>').join('');el.value=codes.includes(selected)?selected:''}async function refresh(){docs=await hydrateDocuments();searchIndex=window.HoqooqyarSearch?window.HoqooqyarSearch.build(docs):null;audits=await all(AUDIT);renderLibrary();renderJurisdictionFilter();search();renderBank()}
 async function importData(raw,name='فایل'){let p=JSON.parse(raw);const isBackup=p&&typeof p==='object'&&(p.format==='hoquqyar-backup-v2'||p.format==='hoquqyar-backup-v3');const arr=Array.isArray(p)?p:(Array.isArray(p.documents)?p.documents:[p]);const normalized=p?.normalized||{};let n=0;for(const d of arr){const x=norm(d);const supplied=Object.fromEntries(CHILD_STORES.map(s=>[s,Array.isArray(normalized[s])?normalized[s].filter(r=>r.documentId===x.id):[]]));for(const s of CHILD_STORES){if(supplied[s].length){x[s]=supplied[s].map(({documentId,...row})=>row)}else if(s==='verificationEvents'&&Array.isArray(x[s])){x[s]=x[s]}}await tx(STORE,'readwrite',s=>s.put(x));await replaceNormalizedRecord(x);await audit('ورود سند',x.id,`ورود ${x.title} از ${name}${isBackup?' (پشتیبان ساختاریافته)':''}`);n++}const importedAudit=isBackup?await importAuditHistory(p.audit):0;await refresh();toast(`${n} سند و ${importedAudit} سابقه ثبت شد؛ اعتبار خودکار تأیید نشده است.`)}
 async function importAuditHistory(rows){
- if(!Array.isArray(rows))return 0;
- const existing=new Set((await all(AUDIT)).map(x=>x.id));let imported=0;
- for(const row of rows){
-  if(!row||typeof row!=='object'||typeof row.id!=='string'||!row.id||existing.has(row.id))continue;
-  if(typeof row.action!=='string'||typeof row.at!=='string'||Number.isNaN(Date.parse(row.at)))continue;
-  const record={id:row.id,action:row.action.slice(0,200),docId:typeof row.docId==='string'?row.docId:'',detail:typeof row.detail==='string'?row.detail.slice(0,4000):'',at:row.at};
-  await tx(AUDIT,'readwrite',s=>s.add(record));existing.add(record.id);imported++;
- }
- return imported;
+ if(!Array.isArray(rows)||!rows.length)return 0;
+ return new Promise((ok,no)=>{
+  const t=db.transaction(AUDIT,'readwrite'),s=t.objectStore(AUDIT),read=s.getAll();
+  let imported=0;
+  read.onsuccess=()=>{
+   const existing=new Set(read.result.map(x=>x.id));
+   for(const row of rows){
+    if(!row||typeof row!=='object'||typeof row.id!=='string'||!row.id||existing.has(row.id))continue;
+    if(typeof row.action!=='string'||typeof row.at!=='string'||Number.isNaN(Date.parse(row.at)))continue;
+    const record={id:row.id,action:row.action.slice(0,200),docId:typeof row.docId==='string'?row.docId:'',detail:typeof row.detail==='string'?row.detail.slice(0,4000):'',at:row.at};
+    s.add(record);existing.add(record.id);imported++;
+   }
+  };
+  read.onerror=()=>no(read.error);
+  t.oncomplete=()=>ok(imported);
+  t.onerror=()=>no(t.error);
+  t.onabort=()=>no(t.error||new Error('Audit history restore transaction aborted'));
+ });
 }
 async function seed(){if(!(await all(STORE)).length){try{const r=await fetch('./civil_code_tranche_01.json');if(r.ok)await importData(await r.text(),'بسته قانون مدنی');}catch(e){console.warn(e)}}const meta=await all('metadata');if(!meta.some(x=>x.key==='seed:eu-foundation-v1')){try{const r=await fetch('./legal-monitoring/global/packs/eu-foundational-treaties-en.json');if(r.ok){await importData(await r.text(),'بسته معاهدات بنیادین اتحادیه اروپا');await tx('metadata','readwrite',s=>s.put({key:'seed:eu-foundation-v1',value:true,importedAt:now()}))}}catch(e){console.warn('EU treaty pack import deferred',e)}}}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('panel-'+b.dataset.tab).classList.add('active')});
