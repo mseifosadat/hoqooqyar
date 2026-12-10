@@ -35,19 +35,23 @@ function renderJurisdictionFilter(){const el=$('jurisdictionFilter');if(!el)retu
 async function importData(raw,name='فایل'){let p=JSON.parse(raw);const isBackup=p&&typeof p==='object'&&(p.format==='hoquqyar-backup-v2'||p.format==='hoquqyar-backup-v3');const arr=Array.isArray(p)?p:(Array.isArray(p.documents)?p.documents:[p]);const normalized=p?.normalized||{};let n=0;for(const d of arr){const x=norm(d);const supplied=Object.fromEntries(CHILD_STORES.map(s=>[s,Array.isArray(normalized[s])?normalized[s].filter(r=>r.documentId===x.id):[]]));for(const s of CHILD_STORES){if(supplied[s].length){x[s]=supplied[s].map(({documentId,...row})=>row)}else if(s==='verificationEvents'&&Array.isArray(x[s])){x[s]=x[s]}}await tx(STORE,'readwrite',s=>s.put(x));await replaceNormalizedRecord(x);await audit('ورود سند',x.id,`ورود ${x.title} از ${name}${isBackup?' (پشتیبان ساختاریافته)':''}`);n++}const importedAudit=isBackup?await importAuditHistory(p.audit):0;await refresh();toast(`${n} سند و ${importedAudit} سابقه ثبت شد؛ اعتبار خودکار تأیید نشده است.`)}
 async function importAuditHistory(rows){
  if(!Array.isArray(rows)||!rows.length)return 0;
+ // Bound untrusted backup work before opening a write transaction.
+ if(rows.length>100000)throw Error('تعداد سوابق پشتیبان از حد مجاز بیشتر است.');
  return new Promise((ok,no)=>{
   const t=db.transaction(AUDIT,'readwrite'),s=t.objectStore(AUDIT),read=s.getAll();
   let imported=0;
   read.onsuccess=()=>{
    const existing=new Set(read.result.map(x=>x.id));
    for(const row of rows){
-    if(!row||typeof row!=='object'||typeof row.id!=='string'||!row.id||existing.has(row.id))continue;
-    if(typeof row.action!=='string'||typeof row.at!=='string'||Number.isNaN(Date.parse(row.at)))continue;
+    if(!row||typeof row!=='object'||typeof row.id!=='string'||!row.id||row.id.length>256||existing.has(row.id))continue;
+    if(typeof row.action!=='string'||!row.action.trim()||row.action.length>2000||typeof row.at!=='string'||row.at.length>40||Number.isNaN(Date.parse(row.at)))continue;
+    if(row.docId!==undefined&&(typeof row.docId!=='string'||row.docId.length>256))continue;
+    if(row.detail!==undefined&&(typeof row.detail!=='string'||row.detail.length>20000))continue;
     const record={id:row.id,action:row.action.slice(0,200),docId:typeof row.docId==='string'?row.docId:'',detail:typeof row.detail==='string'?row.detail.slice(0,4000):'',at:row.at};
     s.add(record);existing.add(record.id);imported++;
    }
   };
-  read.onerror=()=>no(read.error);
+  read.onerror=()=>{try{t.abort()}catch{};no(read.error)};
   t.oncomplete=()=>ok(imported);
   t.onerror=()=>no(t.error);
   t.onabort=()=>no(t.error||new Error('Audit history restore transaction aborted'));
