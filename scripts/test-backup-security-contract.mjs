@@ -26,10 +26,10 @@ assert.match(app, /isBackup\?await importAuditHistory\(p\.audit\):0/);
 assert.match(app, /s\.add\(record\)/);
 assert.match(app, /Number\.isNaN\(Date\.parse\(row\.at\)\)/);
 
-assert.match(app, /rows\\.length>100000/, 'audit import must have a record-count limit');
-assert.match(app, /row\\.id\\.length>256/, 'audit identifiers must be bounded');
-assert.match(app, /row\\.action\\.length>2000/, 'audit action input must be bounded');
-assert.match(app, /row\\.detail\\.length>20000/, 'audit detail input must be bounded');
+assert.match(app, /rows\.length>100000/, 'audit import must have a record-count limit');
+assert.match(app, /row\.id\.length>256/, 'audit identifiers must be bounded');
+assert.match(app, /row\.action\.length>2000/, 'audit action input must be bounded');
+assert.match(app, /row\.detail\.length>20000/, 'audit detail input must be bounded');
 assert.ok(app.includes('read.onerror=()=>{try{t.abort()}catch{};no(read.error)}'), 'read failure must abort the write transaction');
 
 console.log('Backup and import security contract tests passed');
