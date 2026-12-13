@@ -16,4 +16,11 @@ assert.match(app, /hoquqyar-backup-v3/);
 assert.match(app, /Array\.isArray\(p\)\?p/);
 assert.match(app, /Array\.isArray\(p\?\.documents\)\?p\.documents/);
 
+// Validate the complete document batch before the first persistent write.
+const preflight = app.indexOf('const prepared=arr.map(d=>norm(d))');
+const firstWrite = app.indexOf("await tx(STORE,'readwrite'");
+assert.ok(preflight >= 0 && firstWrite > preflight, 'all documents must be normalized before the first write');
+assert.match(app, /const ids=new Set\(\);for\(const d of prepared\).*ids\.has\(d\.id\)/);
+assert.match(app, /for\(const x of prepared\)/);
+
 console.log('Import payload guard tests passed');
