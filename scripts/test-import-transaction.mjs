@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+const app=await readFile(new URL('../app.js',import.meta.url),'utf8');
+const batch=app.slice(app.indexOf('async function commitImportedBatch'),app.indexOf("async function importData"));
+assert.ok(batch.includes("db.transaction(stores,'readwrite')"),'all import stores must share one read-write transaction');
+assert.ok(batch.includes("const stores=[STORE,...CHILD_STORES,AUDIT]"),'document, normalized and audit stores must be included');
+assert.ok(batch.includes("objectStore.index('documentId')"),'existing normalized rows must be replaced by document');
+assert.ok(batch.includes('oldEvents.filter(x=>x.documentId===d.id)'), 'verification history must be retained');
+assert.ok(batch.includes("t.onabort=")&&batch.includes("t.onerror="),'transaction failures must reject');
+const importer=app.slice(app.indexOf("async function importData"),app.indexOf("async function importAuditHistory"));
+assert.ok(importer.includes('const prepared=arr.map(d=>norm(d))'),'preflight must normalize all records');
+assert.ok(importer.includes('await commitImportedBatch('),'writes must use the atomic batch');
+assert.ok(!importer.includes("await tx(STORE,'readwrite'"),'per-document writes must not remain');
+assert.ok(!importer.includes('await replaceNormalizedRecord('),'normalized writes must share the batch transaction');
+console.log('Atomic import transaction tests passed');
