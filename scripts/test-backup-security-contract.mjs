@@ -31,7 +31,7 @@ assert.match(app, /auditRead\\.onerror=\\(\\)=>\\{try\\{t\\.abort\\(\\)\\}catch\
 assert.match(app, /t\\.onabort=\\(\\)=>no\\(t\\.error\\|\\|new Error\\('Import batch transaction aborted'\\)\\)/);
 
 // Untrusted audit records are bounded and malformed dates are skipped.
-assert.match(app, /auditRows\\).*?100000/s);
+assert.match(app, /if\\(rows\\.length>100000\\)/);
 assert.match(app, /row\\.id\\.length>256/);
 assert.match(app, /row\\.action\\.length>2000/);
 assert.match(app, /row\\.detail\\.length>20000/);
