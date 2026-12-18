@@ -9,12 +9,17 @@ const engine=context.window.HoqooqyarSearch;
 assert.equal(typeof engine.build,"function");
 const docs=[
   {id:"civil",title:"قانون مدنی",number:"۱۰",text:"قراردادها و معاملات",topics:["مدنی"],sources:[{name:"مرجع رسمی"}],provisions:[{number:"۱۰",text:"قراردادهای خصوصی"}]},
-  {id:"labor",title:"قانون کار",number:"۲۰۳",text:"کارگر و کارفرما",topics:["کار"],sources:[{name:"مرجع کار"}],provisions:[{number:"۲۰۳",text:"ماده کار"}]}
+  {id:"labor",title:"قانون کار",number:"۲۰۳",text:"کارگر و کارفرما",topics:["کار"],sources:[{name:"مرجع کار"}],provisions:[{number:"۲۰۳",text:"ماده کار"}]},
+  {id:"contract",title:"مقررات قرارداد",number:"۳",text:"قواعد عمومی تعهدات",topics:["حقوق خصوصی"],sources:[{name:"مرجع ثبت"}],provisions:[]}
 ];
 const index=engine.build(docs);
-assert.equal(index.size,2);
-assert.equal(JSON.stringify(engine.query(index,"قرارداد").map(x=>x.id)),JSON.stringify(["civil"]));
+assert.equal(index.size,3);
+assert.equal(engine.query(index,"قرارداد")[0].id,"civil");
 assert.equal(engine.query(index,"ماده ۱۰")[0].id,"civil");
 assert.equal(engine.query(index,"کار")[0].id,"labor");
-assert.equal(JSON.stringify(engine.query(index,"").map(x=>x.id)),JSON.stringify(["civil","labor"]));
+assert.equal(engine.query(index,"مدنی قانون")[0].id,"civil");
+assert.equal(engine.query(index,"قانون قرارداد")[0].id,"civil");
+assert.equal(engine.query(index,"قرارداد کارگر").length,0);
+assert.deepEqual(Array.from(engine.query(index,"").map(x=>x.id)),["civil","labor","contract"]);
+assert.deepEqual(Array.from(engine.query(index,"   ").map(x=>x.id)),["civil","labor","contract"]);
 console.log("Indexed legal search tests passed");
