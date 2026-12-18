@@ -7,7 +7,7 @@
       .replace(/[ًٌٍَُِّْ]/g,'').replace(/ـ/g,'')
       .replace(/[\u200c\u200d]/g,' ').replace(/\s+/g,' ').toLocaleLowerCase('fa').trim();
   }
-  function tokens(value){return normalize(value).split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>1)}
+  function tokens(value){return [...new Set(normalize(value).split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>1))]}
   function fields(doc){
     const provisions=(doc.provisions||doc.articles||[]).map(p=>[p.number,p.text].join(' ')).join(' ');
     return {
@@ -32,24 +32,31 @@
     return {entries,postings,size:documents.length};
   }
   function query(index,q){
-    const needle=normalize(q);
-    if(!needle)return [...index.entries.keys()].map(id=>({id,score:0}));
-    const qs=tokens(needle), candidates=new Set();
-    for(const token of qs)for(const id of (index.postings.get(token)||[]))candidates.add(id);
-    const exact=[];
-    for(const [id,e] of index.entries){
-      if(candidates.size && !candidates.has(id))continue;
-      let score=0;
-      if(e.fields.title===needle)score+=100;
-      if(e.fields.title.includes(needle))score+=35;
-      if(e.fields.number.includes(needle))score+=30;
-      if(e.fields.topics.includes(needle))score+=12;
-      if(e.fields.source.includes(needle))score+=8;
-      if(e.fields.body.includes(needle))score+=10;
-      for(const token of qs)score+=(e.terms.get(token)||0)*2;
-      if(score>0)exact.push({id,score});
+    const needle=normalize(q), qs=tokens(needle);
+    if(!qs.length)return [...index.entries.keys()].map(id=>({id,score:0}));
+    let candidates=null;
+    for(const token of qs){
+      const posting=index.postings.get(token)||new Set();
+      candidates=candidates===null?new Set(posting):new Set([...candidates].filter(id=>posting.has(id)));
+      if(!candidates.size)return [];
     }
-    return exact.sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
+    const weights={title:8,number:7,topics:5,source:3,body:2},results=[];
+    for(const id of candidates){
+      const e=index.entries.get(id);let score=0;
+      for(const token of qs){
+        for(const [field,weight] of Object.entries(weights)){
+          const value=e.fields[field];
+          if(value.split(' ').includes(token))score+=weight;
+          else if(value.includes(token))score+=Math.max(1,weight-2);
+        }
+        score+=(e.terms.get(token)||0);
+      }
+      if(e.fields.title===needle)score+=100;
+      else if(e.fields.title.includes(needle))score+=20;
+      if(e.fields.number===needle)score+=40;
+      results.push({id,score});
+    }
+    return results.sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
   }
   global.HoqooqyarSearch={normalize,build,query};
 })(window);
