@@ -7,7 +7,7 @@
       .replace(/[ًٌٍَُِّْ]/g,'').replace(/ـ/g,'')
       .replace(/[\u200c\u200d]/g,' ').replace(/\s+/g,' ').toLocaleLowerCase('fa').trim();
   }
-  function tokens(value){return [...new Set(normalize(value).split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>1))]}
+  function tokens(value){return [...new Set(normalize(value).split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>1||/^\\d+$/u.test(x)))]}
   function fields(doc){
     const provisions=(doc.provisions||doc.articles||[]).map(p=>[p.number,p.text].join(' ')).join(' ');
     return {
