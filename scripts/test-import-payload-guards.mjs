@@ -18,8 +18,9 @@ assert.match(app, /Array\.isArray\(p\?\.documents\)\?p\.documents/);
 
 // Validate the complete document batch before the first persistent write.
 const preflight = app.indexOf('const prepared=arr.map(d=>norm(d))');
-const firstWrite = app.indexOf("await tx(STORE,'readwrite'", preflight);
-assert.ok(preflight >= 0 && firstWrite > preflight, 'all documents must be normalized before the first write');
+const batchCommit = app.indexOf('const importedAudit=await commitImportedBatch(prepared,normalized', preflight);
+const transaction = app.indexOf("db.transaction(stores,'readwrite')", app.indexOf('async function commitImportedBatch('));
+assert.ok(preflight >= 0 && batchCommit > preflight && transaction > 0, 'all documents must be normalized before the atomic batch transaction is opened');
 assert.match(app, /const ids=new Set\(\);for\(const d of prepared\).*ids\.has\(d\.id\)/);
 assert.match(app, /for\(const x of prepared\)/);
 
