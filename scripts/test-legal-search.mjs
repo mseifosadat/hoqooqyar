@@ -23,5 +23,5 @@ assert.equal(engine.query(index,"مدنی قانون")[0].id,"civil");
 assert.equal(engine.query(index,"قانون قرارداد")[0].id,"civil");
 assert.equal(engine.query(index,"قرارداد کارگر").length,0);
 assert.deepEqual(Array.from(engine.query(index,"").map(x=>x.id)),["civil","labor","contract","single-digit"]);
-assert.deepEqual(Array.from(engine.query(index,"   ").map(x=>x.id)),["civil","labor","contract"]);
+assert.deepEqual(Array.from(engine.query(index,"   ").map(x=>x.id)),["civil","labor","contract","single-digit"]);
 console.log("Indexed legal search tests passed");
