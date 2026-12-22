@@ -15,7 +15,8 @@ const docs=[
 ];
 const index=engine.build(docs);
 assert.equal(index.size,4);
-assert.equal(engine.query(index,"قرارداد")[0].id,"civil");
+// A title match must outrank a weaker body-only match.
+assert.equal(engine.query(index,"قرارداد")[0].id,"contract");
 assert.equal(engine.query(index,"ماده ۱۰")[0].id,"civil");
 assert.equal(engine.query(index,"کار")[0].id,"labor");
 assert.equal(engine.query(index,"ماده ۱")[0].id,"single-digit");
