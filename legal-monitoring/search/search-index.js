@@ -9,7 +9,7 @@
   }
   function tokens(value){return [...new Set(normalize(value).split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>1||/^\d+$/u.test(x)))]}
   function fields(doc){
-    const provisions=(doc.provisions||doc.articles||[]).map(p=>[p.number,p.text].join(' ')).join(' ');
+    const provisions=(doc.provisions||doc.articles||[]).map(p=>[p.number,p.number?`ماده ${p.number}`:'',p.text].join(' ')).join(' ');
     return {
       title:normalize(doc.title), number:normalize([doc.number,doc.documentNumber].join(' ')),
       body:normalize([doc.text,provisions].join(' ')),
