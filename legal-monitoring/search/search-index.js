@@ -18,7 +18,7 @@
     };
   }
   function build(documents){
-    const entries=new Map(), postings=new Map();
+    const entries=new Map(), postings=new Map(), prefixPostings=new Map();
     for(const doc of documents){
       const f=fields(doc), all=[f.title,f.number,f.body,f.topics,f.source].join(' ');
       const entry={id:doc.id,fields:f,terms:new Map()};
@@ -27,16 +27,22 @@
       for(const token of entry.terms.keys()){
         if(!postings.has(token))postings.set(token,new Set());
         postings.get(token).add(doc.id);
+        const chars=Array.from(token);
+        for(let length=2;length<chars.length;length++){
+          const prefix=chars.slice(0,length).join('');
+          if(!prefixPostings.has(prefix))prefixPostings.set(prefix,new Set());
+          prefixPostings.get(prefix).add(doc.id);
+        }
       }
     }
-    return {entries,postings,size:documents.length};
+    return {entries,postings,prefixPostings,size:documents.length};
   }
   function query(index,q){
     const needle=normalize(q), qs=tokens(needle);
     if(!qs.length)return [...index.entries.keys()].map(id=>({id,score:0}));
     let candidates=null;
     for(const token of qs){
-      const posting=index.postings.get(token)||new Set();
+      const posting=index.postings.get(token)||index.prefixPostings?.get(token)||new Set();
       candidates=candidates===null?new Set(posting):new Set([...candidates].filter(id=>posting.has(id)));
       if(!candidates.size)return [];
     }
