@@ -17,12 +17,13 @@ const index=engine.build(docs);
 assert.equal(index.size,4);
 // A title match must outrank a weaker body-only match.
 assert.equal(engine.query(index,"قرارداد")[0].id,"contract");
+assert.ok(engine.query(index,"قرارداد").some(x=>x.id==="civil"),"plural body form should match its singular query");
 assert.equal(engine.query(index,"ماده ۱۰")[0].id,"civil");
 assert.equal(engine.query(index,"ماده ١٠")[0].id,"civil");
 assert.equal(engine.query(index,"کار")[0].id,"labor");
 assert.equal(engine.query(index,"ماده ۱")[0].id,"single-digit");
 assert.equal(engine.query(index,"مدنی قانون")[0].id,"civil");
-assert.equal(engine.query(index,"قانون قرارداد").length,0);
+assert.equal(engine.query(index,"قانون قرارداد")[0].id,"civil");
 assert.equal(engine.query(index,"قرارداد کارگر").length,0);
 assert.deepEqual(Array.from(engine.query(index,"").map(x=>x.id)),["civil","labor","contract","single-digit"]);
 assert.deepEqual(Array.from(engine.query(index,"   ").map(x=>x.id)),["civil","labor","contract","single-digit"]);
