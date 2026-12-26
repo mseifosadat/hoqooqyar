@@ -42,7 +42,8 @@
     if(!qs.length)return [...index.entries.keys()].map(id=>({id,score:0}));
     let candidates=null;
     for(const token of qs){
-      const posting=index.postings.get(token)||index.prefixPostings?.get(token)||new Set();
+      const posting=new Set(index.postings.get(token)||[]);
+      for(const id of index.prefixPostings?.get(token)||[])posting.add(id);
       candidates=candidates===null?new Set(posting):new Set([...candidates].filter(id=>posting.has(id)));
       if(!candidates.size)return [];
     }
