@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 const manifest=JSON.parse(fs.readFileSync("legal-monitoring/global/global-corpus-manifest.json","utf8"));
 const registry=JSON.parse(fs.readFileSync("legal-monitoring/global/source-registry.json","utf8"));
+const priorityRegistry=JSON.parse(fs.readFileSync("legal-monitoring/global/priority-source-registry-v1.json","utf8"));
 const schema=JSON.parse(fs.readFileSync("legal-monitoring/schemas/global-legal-document.schema.json","utf8"));
 const importer=fs.readFileSync("scripts/build-jurisdiction-pack.mjs","utf8");
 const euPack=JSON.parse(fs.readFileSync("legal-monitoring/global/packs/eu-foundational-treaties-en.json","utf8"));
@@ -26,4 +27,16 @@ assert.ok(euPack.documents.every(d=>d.verification.level==="partially_verified")
 assert.ok(euPack.documents.every(d=>d.sources[0].url.startsWith("https://eur-lex.europa.eu/")));
 assert.ok(euPack.documents.reduce((n,d)=>n+d.provisions.length,0)>1000);
 assert.match(app,/seed:eu-foundation-v1/);
-console.log("Global corpus foundation tests passed.");
+
+// Phase-one global source-discovery register: discovery is not ingestion or legal verification.
+assert.equal(priorityRegistry.registryId,"hoqooqyar-global-priority-source-registry");
+assert.equal(priorityRegistry.status,"discovery_register_not_ingested");
+assert.equal(priorityRegistry.sources.length,39);
+assert.equal(new Set(priorityRegistry.sources.map(s=>s.sourceId)).size,priorityRegistry.sources.length);
+assert.ok(priorityRegistry.sources.every(s=>s.ingestionStatus==="discovery_only"));
+assert.ok(priorityRegistry.sources.some(s=>s.jurisdiction==="IR" && s.sourceId==="SRC-IR-QAVANIN"));
+assert.ok(priorityRegistry.sources.some(s=>s.jurisdiction==="DE" && s.sourceId==="SRC-DE-BUNDESGESETZBLATT"));
+assert.ok(priorityRegistry.sources.some(s=>s.jurisdiction==="UN" && s.sourceId==="SRC-UNTC"));
+assert.equal(manifest.registries.prioritySourceCount,priorityRegistry.sources.length);
+assert.equal(manifest.registries.registryStatus,"discovery_only_not_ingested_or_verified");
+console.log("Global corpus foundation and phase-one source registry tests passed.");
