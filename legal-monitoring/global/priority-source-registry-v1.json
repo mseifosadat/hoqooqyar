@@ -1,0 +1,621 @@
+{
+  "schemaVersion": "1.0.0",
+  "registryId": "hoqooqyar-global-priority-source-registry",
+  "status": "discovery_register_not_ingested",
+  "generatedAt": "2026-12-27",
+  "policy": {
+    "purpose": "Prioritized discovery register for authoritative national and international legal sources.",
+    "sourceDiscoveryIsNotVerification": true,
+    "sourcePresenceDoesNotMeanJurisdictionCoverage": true,
+    "noBulkIngestionWithoutTermsReview": true,
+    "preserveOriginalLanguageAndOfficialPublication": true,
+    "machineAccessMustBeTestedPerSource": true
+  },
+  "sources": [
+    {
+      "sourceId": "SRC-UNTC",
+      "name": "United Nations Treaty Collection",
+      "jurisdiction": "UN",
+      "scope": [
+        "multilateral_treaties",
+        "treaty_status",
+        "depositary_notifications"
+      ],
+      "url": "https://treaties.un.org/",
+      "authority": "official",
+      "accessMode": "portal; bulk/API terms to be confirmed",
+      "ingestionStatus": "discovery_only",
+      "notes": "Treaty text, authentic language records, party actions, reservations and objections."
+    },
+    {
+      "sourceId": "SRC-UN-DIGITAL-LIBRARY",
+      "name": "United Nations Digital Library",
+      "jurisdiction": "UN",
+      "scope": [
+        "official_documents",
+        "resolutions",
+        "records"
+      ],
+      "url": "https://digitallibrary.un.org/",
+      "authority": "official",
+      "accessMode": "OAI-PMH/repository interfaces where available; test",
+      "ingestionStatus": "discovery_only",
+      "notes": "Confirm item-level metadata, text availability and reuse conditions."
+    },
+    {
+      "sourceId": "SRC-UN-OHCHR-TREATY",
+      "name": "OHCHR Treaty Body Database",
+      "jurisdiction": "UN",
+      "scope": [
+        "human_rights_treaty_body_documents",
+        "country_reviews"
+      ],
+      "url": "https://tbinternet.ohchr.org/",
+      "authority": "official",
+      "accessMode": "portal; test",
+      "ingestionStatus": "discovery_only",
+      "notes": "Treaty body outputs are not interchangeable with treaty texts or judgments."
+    },
+    {
+      "sourceId": "SRC-ILO-NORMLEX",
+      "name": "ILO NORMLEX",
+      "jurisdiction": "ILO",
+      "scope": [
+        "ilo_conventions",
+        "protocols",
+        "recommendations",
+        "ratifications",
+        "supervisory_comments"
+      ],
+      "url": "https://normlex.ilo.org/",
+      "authority": "official",
+      "accessMode": "portal/downloads; confirm terms",
+      "ingestionStatus": "discovery_only",
+      "notes": "Keep instrument text, ratification status and supervisory comments as distinct record types."
+    },
+    {
+      "sourceId": "SRC-WIPO-LEX",
+      "name": "WIPO Lex",
+      "jurisdiction": "WIPO",
+      "scope": [
+        "ip_national_laws",
+        "ip_treaties",
+        "selected_judgments"
+      ],
+      "url": "https://www.wipo.int/wipolex/",
+      "authority": "official_curated_database",
+      "accessMode": "portal; no blanket bulk permission assumed",
+      "ingestionStatus": "discovery_only",
+      "notes": "Record underlying national source and language for each item."
+    },
+    {
+      "sourceId": "SRC-WTO-DOCS",
+      "name": "WTO Documents Online",
+      "jurisdiction": "WTO",
+      "scope": [
+        "wto_agreements",
+        "protocols",
+        "dispute_documents",
+        "panel_and_appellate_reports"
+      ],
+      "url": "https://docs.wto.org/",
+      "authority": "official",
+      "accessMode": "portal; test",
+      "ingestionStatus": "discovery_only",
+      "notes": "Distinguish adopted reports, panel reports, submissions and working documents."
+    },
+    {
+      "sourceId": "SRC-ICJ",
+      "name": "International Court of Justice",
+      "jurisdiction": "ICJ",
+      "scope": [
+        "judgments",
+        "advisory_opinions",
+        "orders",
+        "pleadings"
+      ],
+      "url": "https://www.icj-cij.org/",
+      "authority": "official",
+      "accessMode": "official website; test structured access",
+      "ingestionStatus": "discovery_only",
+      "notes": "Classify judgment, advisory opinion, order and party pleading separately."
+    },
+    {
+      "sourceId": "SRC-ICC",
+      "name": "International Criminal Court",
+      "jurisdiction": "ICC",
+      "scope": [
+        "statute",
+        "rules",
+        "judgments",
+        "decisions",
+        "case_records"
+      ],
+      "url": "https://www.icc-cpi.int/",
+      "authority": "official",
+      "accessMode": "official website; test",
+      "ingestionStatus": "discovery_only",
+      "notes": "Separate public decisions from filings and other case materials."
+    },
+    {
+      "sourceId": "SRC-ITLOS",
+      "name": "International Tribunal for the Law of the Sea",
+      "jurisdiction": "ITLOS",
+      "scope": [
+        "judgments",
+        "orders",
+        "advisory_opinions",
+        "case_documents"
+      ],
+      "url": "https://www.itlos.org/",
+      "authority": "official",
+      "accessMode": "official website; test",
+      "ingestionStatus": "discovery_only",
+      "notes": "Include case metadata and procedural document type."
+    },
+    {
+      "sourceId": "SRC-PCA",
+      "name": "Permanent Court of Arbitration",
+      "jurisdiction": "PCA",
+      "scope": [
+        "published_awards",
+        "orders",
+        "case_information"
+      ],
+      "url": "https://pca-cpa.org/",
+      "authority": "official",
+      "accessMode": "official website; publication varies by case",
+      "ingestionStatus": "discovery_only",
+      "notes": "Respect confidentiality and publication limitations; absence of a public award is not evidence no award exists."
+    },
+    {
+      "sourceId": "SRC-ICSID",
+      "name": "ICSID",
+      "jurisdiction": "ICSID",
+      "scope": [
+        "convention",
+        "rules",
+        "published_awards",
+        "decisions",
+        "procedural_orders"
+      ],
+      "url": "https://icsid.worldbank.org/",
+      "authority": "official",
+      "accessMode": "official website; publication and consent restrictions apply",
+      "ingestionStatus": "discovery_only",
+      "notes": "Do not infer consent to publication; distinguish redacted and full-text records."
+    },
+    {
+      "sourceId": "SRC-COE-HUDOC",
+      "name": "European Court of Human Rights HUDOC",
+      "jurisdiction": "COE",
+      "scope": [
+        "judgments",
+        "decisions",
+        "advisory_opinions",
+        "case_law_notes"
+      ],
+      "url": "https://hudoc.echr.coe.int/",
+      "authority": "official",
+      "accessMode": "HUDOC search/API facilities; test",
+      "ingestionStatus": "discovery_only",
+      "notes": "Distinguish Court judgments from Committee of Ministers execution documents."
+    },
+    {
+      "sourceId": "SRC-EURLEX",
+      "name": "EUR-Lex / Publications Office Cellar",
+      "jurisdiction": "EU",
+      "scope": [
+        "eu_treaties",
+        "regulations",
+        "directives",
+        "decisions",
+        "international_agreements",
+        "cjeu_case_law",
+        "official_journal"
+      ],
+      "url": "https://eur-lex.europa.eu/",
+      "authority": "official",
+      "accessMode": "Cellar SPARQL and content negotiation; validate",
+      "ingestionStatus": "discovery_only",
+      "notes": "Electronic Official Journal is authentic; consolidated texts are documentation tools and must retain act/version provenance."
+    },
+    {
+      "sourceId": "SRC-NLEX",
+      "name": "N-Lex national law gateway",
+      "jurisdiction": "EU-MEMBER-STATES",
+      "scope": [
+        "national_legislation_portal_discovery"
+      ],
+      "url": "https://n-lex.europa.eu/",
+      "authority": "official_gateway",
+      "accessMode": "gateway to national databases; per-country source required",
+      "ingestionStatus": "discovery_only",
+      "notes": "Use as discovery/indexing gateway, not as substitute for each national authoritative publisher."
+    },
+    {
+      "sourceId": "SRC-DE-BUNDESGESETZBLATT",
+      "name": "Germany Federal Law Gazette (Bundesgesetzblatt)",
+      "jurisdiction": "DE",
+      "scope": [
+        "federal_promulgation",
+        "official_law_publication"
+      ],
+      "url": "https://www.recht.bund.de/",
+      "authority": "official_gazette",
+      "accessMode": "PDF/publication platform; test",
+      "ingestionStatus": "discovery_only",
+      "notes": "Since 2023 the electronic Federal Law Gazette is the legally binding publication; federal and Länder sources must be separated."
+    },
+    {
+      "sourceId": "SRC-DE-GESETZE",
+      "name": "Gesetze im Internet",
+      "jurisdiction": "DE",
+      "scope": [
+        "federal_consolidated_laws",
+        "regulations"
+      ],
+      "url": "https://www.gesetze-im-internet.de/",
+      "authority": "official_curated_database",
+      "accessMode": "HTML and downloads; test",
+      "ingestionStatus": "discovery_only",
+      "notes": "Federal Ministry of Justice/Federal Office of Justice portal; consolidated texts are useful but the promulgated Gazette is the official publication."
+    },
+    {
+      "sourceId": "SRC-FR-LEGIFRANCE",
+      "name": "Légifrance",
+      "jurisdiction": "FR",
+      "scope": [
+        "legislation",
+        "regulations",
+        "official_journal",
+        "case_law"
+      ],
+      "url": "https://www.legifrance.gouv.fr/",
+      "authority": "official",
+      "accessMode": "portal/API availability and terms to verify",
+      "ingestionStatus": "discovery_only",
+      "notes": "Retain original French text and publication/version history."
+    },
+    {
+      "sourceId": "SRC-UK-LEGISLATION",
+      "name": "Legislation.gov.uk",
+      "jurisdiction": "GB",
+      "scope": [
+        "primary_legislation",
+        "secondary_legislation",
+        "as_enacted_versions",
+        "revised_versions"
+      ],
+      "url": "https://www.legislation.gov.uk/",
+      "authority": "official",
+      "accessMode": "structured data/API and downloads; test",
+      "ingestionStatus": "discovery_only",
+      "notes": "Model UK, England and Wales, Scotland and Northern Ireland scope explicitly."
+    },
+    {
+      "sourceId": "SRC-US-CONGRESS",
+      "name": "Congress.gov",
+      "jurisdiction": "US",
+      "scope": [
+        "federal_bills",
+        "public_laws",
+        "legislative_history"
+      ],
+      "url": "https://www.congress.gov/",
+      "authority": "official",
+      "accessMode": "API and bulk data availability; verify terms",
+      "ingestionStatus": "discovery_only",
+      "notes": "Not a complete state-law source; federal statutes and state law need separate registries."
+    },
+    {
+      "sourceId": "SRC-US-USCODE",
+      "name": "United States Code (Office of the Law Revision Counsel)",
+      "jurisdiction": "US",
+      "scope": [
+        "federal_code",
+        "positive_law_status",
+        "historical_editions"
+      ],
+      "url": "https://uscode.house.gov/",
+      "authority": "official",
+      "accessMode": "downloadable structured/XML materials; test",
+      "ingestionStatus": "discovery_only",
+      "notes": "Distinguish positive-law titles from non-positive-law codifications and preserve edition dates."
+    },
+    {
+      "sourceId": "SRC-CA-JUSTICE-LAWS",
+      "name": "Justice Laws Website",
+      "jurisdiction": "CA",
+      "scope": [
+        "federal_statutes",
+        "consolidated_regulations",
+        "annual_statutes"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/",
+      "authority": "official",
+      "accessMode": "HTML/XML/download options; test",
+      "ingestionStatus": "discovery_only",
+      "notes": "Federal only; provincial and territorial legislation require separate sources."
+    },
+    {
+      "sourceId": "SRC-AU-FEDERAL-REGISTER",
+      "name": "Federal Register of Legislation",
+      "jurisdiction": "AU",
+      "scope": [
+        "commonwealth_acts",
+        "legislative_instruments",
+        "historical_versions",
+        "legislative_lifecycle"
+      ],
+      "url": "https://www.legislation.gov.au/",
+      "authority": "official_authorized_register",
+      "accessMode": "download/API options; test",
+      "ingestionStatus": "discovery_only",
+      "notes": "State and territory legislation must be separately mapped."
+    },
+    {
+      "sourceId": "SRC-NZ-LEGISLATION",
+      "name": "New Zealand Legislation",
+      "jurisdiction": "NZ",
+      "scope": [
+        "acts",
+        "regulations",
+        "amendment_acts",
+        "historical_versions"
+      ],
+      "url": "https://www.legislation.govt.nz/",
+      "authority": "official_government_database",
+      "accessMode": "HTML/XML/download options; test",
+      "ingestionStatus": "discovery_only",
+      "notes": "Record the legal status/authenticity notice for each document and version."
+    },
+    {
+      "sourceId": "SRC-IN-INDIACODE",
+      "name": "India Code",
+      "jurisdiction": "IN",
+      "scope": [
+        "central_acts",
+        "central_subordinate_legislation"
+      ],
+      "url": "https://www.indiacode.nic.in/",
+      "authority": "official_government_database",
+      "accessMode": "portal/downloads; test",
+      "ingestionStatus": "discovery_only",
+      "notes": "Central legislation only; state legislation and Gazette sources require separate coverage."
+    },
+    {
+      "sourceId": "SRC-JP-EGOV",
+      "name": "e-Gov Law Search",
+      "jurisdiction": "JP",
+      "scope": [
+        "acts",
+        "cabinet_orders",
+        "ministerial_ordinances",
+        "regulations"
+      ],
+      "url": "https://elaws.e-gov.go.jp/",
+      "authority": "official_government_database",
+      "accessMode": "API and XML availability to verify",
+      "ingestionStatus": "discovery_only",
+      "notes": "Preserve Japanese source text; translations are separate linked records."
+    },
+    {
+      "sourceId": "SRC-TR-RESMIGAZETE",
+      "name": "Resmî Gazete",
+      "jurisdiction": "TR",
+      "scope": [
+        "official_gazette",
+        "promulgated_laws",
+        "regulations",
+        "official_notices"
+      ],
+      "url": "https://www.resmigazete.gov.tr/",
+      "authority": "official_gazette",
+      "accessMode": "portal; test",
+      "ingestionStatus": "discovery_only",
+      "notes": "Use publication issue/date as primary provenance."
+    },
+    {
+      "sourceId": "SRC-TR-MEVZUAT",
+      "name": "Mevzuat Bilgi Sistemi",
+      "jurisdiction": "TR",
+      "scope": [
+        "consolidated_legislation",
+        "regulations",
+        "presidential_decrees"
+      ],
+      "url": "https://www.mevzuat.gov.tr/",
+      "authority": "official_government_database",
+      "accessMode": "portal; test",
+      "ingestionStatus": "discovery_only",
+      "notes": "Link consolidated texts to original Official Gazette publications."
+    },
+    {
+      "sourceId": "SRC-UA-ZAKON",
+      "name": "Legislation of Ukraine",
+      "jurisdiction": "UA",
+      "scope": [
+        "laws",
+        "presidential_acts",
+        "government_acts",
+        "other_legal_acts"
+      ],
+      "url": "https://zakon.rada.gov.ua/",
+      "authority": "official_government_database",
+      "accessMode": "portal; test",
+      "ingestionStatus": "discovery_only",
+      "notes": "Preserve Ukrainian text and document status."
+    },
+    {
+      "sourceId": "SRC-CH-FEDLEX",
+      "name": "Fedlex",
+      "jurisdiction": "CH",
+      "scope": [
+        "federal_legislation",
+        "official_compilation",
+        "systematic_compilation",
+        "international_treaties"
+      ],
+      "url": "https://www.fedlex.admin.ch/",
+      "authority": "official",
+      "accessMode": "structured downloads/API to verify",
+      "ingestionStatus": "discovery_only",
+      "notes": "Distinguish official compilation from systematic consolidated compilation."
+    },
+    {
+      "sourceId": "SRC-AT-RIS",
+      "name": "Rechtsinformationssystem des Bundes (RIS)",
+      "jurisdiction": "AT",
+      "scope": [
+        "federal_laws",
+        "regulations",
+        "official_gazette",
+        "case_law"
+      ],
+      "url": "https://www.ris.bka.gv.at/",
+      "authority": "official_government_database",
+      "accessMode": "portal/open data options to verify",
+      "ingestionStatus": "discovery_only",
+      "notes": "Federal and Länder law/case-law coverage should be modeled separately."
+    },
+    {
+      "sourceId": "SRC-NL-OVERHEID",
+      "name": "Overheid.nl / Wettenbank",
+      "jurisdiction": "NL",
+      "scope": [
+        "national_legislation",
+        "regulations",
+        "historical_versions"
+      ],
+      "url": "https://wetten.overheid.nl/",
+      "authority": "official_government_database",
+      "accessMode": "structured data/API options to verify",
+      "ingestionStatus": "discovery_only",
+      "notes": "Retain publication and version metadata."
+    },
+    {
+      "sourceId": "SRC-IR-QAVANIN",
+      "name": "سامانه ملی قوانین و مقررات کشور",
+      "jurisdiction": "IR",
+      "scope": [
+        "iranian_laws",
+        "regulations",
+        "legal_status",
+        "relations"
+      ],
+      "url": "https://qavanin.ir/",
+      "authority": "official_government_database",
+      "accessMode": "portal; machine access and terms to verify",
+      "ingestionStatus": "discovery_only",
+      "notes": "Cross-check promulgated texts against the Official Gazette and issuing authority."
+    },
+    {
+      "sourceId": "SRC-IR-RRK",
+      "name": "روزنامه رسمی جمهوری اسلامی ایران",
+      "jurisdiction": "IR",
+      "scope": [
+        "official_gazette",
+        "promulgated_laws",
+        "company_and_legal_notices"
+      ],
+      "url": "https://rrk.ir/",
+      "authority": "official_gazette",
+      "accessMode": "portal; machine access and terms to verify",
+      "ingestionStatus": "discovery_only",
+      "notes": "Record issue number, publication date and exact official document copy."
+    },
+    {
+      "sourceId": "SRC-IR-DOTIC",
+      "name": "پایگاه ملی اطلاع‌رسانی قوانین و مقررات",
+      "jurisdiction": "IR",
+      "scope": [
+        "government_regulations",
+        "administrative_instruments",
+        "legal_information"
+      ],
+      "url": "https://dotic.ir/",
+      "authority": "official_government_portal",
+      "accessMode": "portal; machine access and terms to verify",
+      "ingestionStatus": "discovery_only",
+      "notes": "Identify issuing authority and verify each instrument against its promulgation source."
+    },
+    {
+      "sourceId": "SRC-CL-LEYCHILE",
+      "name": "LeyChile (Biblioteca del Congreso Nacional)",
+      "jurisdiction": "CL",
+      "scope": [
+        "constitutional_law",
+        "statutes",
+        "consolidated_texts",
+        "regulations"
+      ],
+      "url": "https://www.bcn.cl/leychile/",
+      "authority": "official_parliamentary_library_database",
+      "accessMode": "portal; structured access to test",
+      "ingestionStatus": "discovery_only",
+      "notes": "Retain amendment and consolidation metadata."
+    },
+    {
+      "sourceId": "SRC-BR-PLANALTO",
+      "name": "Presidência da República – Legislação",
+      "jurisdiction": "BR",
+      "scope": [
+        "federal_constitution",
+        "laws",
+        "decrees",
+        "provisional_measures"
+      ],
+      "url": "https://www.planalto.gov.br/ccivil_03/",
+      "authority": "official_government_portal",
+      "accessMode": "HTML; structured access to test",
+      "ingestionStatus": "discovery_only",
+      "notes": "Federal source; state and municipal legislation are separate."
+    },
+    {
+      "sourceId": "SRC-ZA-GOV",
+      "name": "South African Government – Documents / Acts",
+      "jurisdiction": "ZA",
+      "scope": [
+        "acts",
+        "government_notices",
+        "policy_documents"
+      ],
+      "url": "https://www.gov.za/documents",
+      "authority": "official_government_portal",
+      "accessMode": "HTML/PDF; test",
+      "ingestionStatus": "discovery_only",
+      "notes": "Confirm Gazette issue and official promulgation for each Act."
+    },
+    {
+      "sourceId": "SRC-WORLDLII-DISCOVERY",
+      "name": "World Legal Information Institute",
+      "jurisdiction": "GLOBAL",
+      "scope": [
+        "jurisdiction_source_discovery",
+        "legislation_links",
+        "case_law_links",
+        "treaty_links"
+      ],
+      "url": "https://www.worldlii.org/",
+      "authority": "secondary_aggregator",
+      "accessMode": "web search and collection browsing",
+      "ingestionStatus": "discovery_only",
+      "notes": "Discovery and cross-check only; completeness and currency vary by jurisdiction."
+    },
+    {
+      "sourceId": "SRC-LOC-GLOBAL-LEGAL",
+      "name": "Library of Congress – Global Legal Research",
+      "jurisdiction": "GLOBAL",
+      "scope": [
+        "country_legal_research_guides",
+        "official_source_discovery"
+      ],
+      "url": "https://www.loc.gov/law/",
+      "authority": "research_guide",
+      "accessMode": "website and research guides",
+      "ingestionStatus": "discovery_only",
+      "notes": "Use to discover primary sources, not as substitute for official legal text."
+    }
+  ]
+}

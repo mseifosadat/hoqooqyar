@@ -1,6 +1,6 @@
 {
   "corpusId": "hoqooqyar-global-legal-corpus",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "status": "initial_data_imported_global_ingestion_in_progress",
   "scope": {
     "jurisdictions": "all sovereign states plus supranational, subnational and disputed jurisdictions",
@@ -35,8 +35,14 @@
     "COE"
   ],
   "jurisdictionModel": "ISO 3166-1 alpha-2 where applicable; dedicated codes for international organizations; subnational jurisdictions use parentJurisdictionId",
-  "generatedAt": "2026-12-01",
+  "generatedAt": "2026-12-27",
   "documents": 4,
+  "registries": {
+    "prioritySourceRegistry": "legal-monitoring/global/priority-source-registry-v1.json",
+    "prioritySourceCount": 39,
+    "jurisdictionRolloutRegister": "legal-monitoring/global/JURISDICTION_ROLLOUT_REGISTER_FA.md",
+    "registryStatus": "discovery_only_not_ingested_or_verified"
+  },
   "coverage": [
     {
       "jurisdiction": "EU",
