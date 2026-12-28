@@ -35,7 +35,7 @@ test('combines exact and prefix postings without dropping exact matches', () => 
 
 test('requires every query token to match a candidate', () => {
   const index = Search.build(docs);
-  assert.deepEqual(Search.query(index, 'قرارداد بیگانه').map(x => x.id), []);
+  assert.equal(Search.query(index, 'قرارداد بیگانه').length, 0);
 });
 
 test('ranks exact title matches above body-only matches', () => {
