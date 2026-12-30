@@ -9,36 +9,31 @@
   }
   function tokens(value){return [...new Set(normalize(value).split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>1||/^\d+$/u.test(x)))]}
   function fields(doc){
-    const provisions=(doc.provisions||doc.articles||[]).map(p=>[p.number,p.number?`ماده ${p.number}`:'',p.text].join(' ')).join(' ');
-    return {
-      title:normalize(doc.title), number:normalize([doc.number,doc.documentNumber].join(' ')),
-      body:normalize([doc.text,provisions].join(' ')),
-      topics:normalize([...(doc.tags||[]),...(doc.topics||[])].join(' ')),
-      source:normalize((doc.sources||[]).map(s=>[s.name,s.authority].join(' ')).join(' '))
-    };
+    const provisions=(doc.provisions||doc.articles||[]).map(p=>[p.number,p.number?'ماده '+p.number:'',p.text].join(' ')).join(' ');
+    return {title:normalize(doc.title),number:normalize([doc.number,doc.documentNumber].join(' ')),body:normalize([doc.text,provisions].join(' ')),topics:normalize([...(doc.tags||[]),...(doc.topics||[])].join(' ')),source:normalize((doc.sources||[]).map(s=>[s.name,s.authority].join(' ')).join(' '))};
   }
   function build(documents){
-    const entries=new Map(), postings=new Map(), prefixPostings=new Map();
+    if(!Array.isArray(documents))throw new TypeError('documents must be an array');
+    const entries=new Map(),postings=new Map(),prefixPostings=new Map();
     for(const doc of documents){
-      const f=fields(doc), all=[f.title,f.number,f.body,f.topics,f.source].join(' ');
-      const entry={id:doc.id,fields:f,terms:new Map()};
+      const id=doc&&doc.id;
+      if(typeof id!=='string'||!id.trim()||entries.has(id))throw new TypeError('documents must have a unique non-empty id');
+      const f=fields(doc),all=[f.title,f.number,f.body,f.topics,f.source].join(' '),entry={id,fields:f,terms:new Map()};
       for(const token of tokens(all))entry.terms.set(token,(entry.terms.get(token)||0)+1);
-      entries.set(doc.id,entry);
+      entries.set(id,entry);
       for(const token of entry.terms.keys()){
-        if(!postings.has(token))postings.set(token,new Set());
-        postings.get(token).add(doc.id);
+        if(!postings.has(token))postings.set(token,new Set());postings.get(token).add(id);
         const chars=Array.from(token);
         for(let length=2;length<chars.length;length++){
           const prefix=chars.slice(0,length).join('');
-          if(!prefixPostings.has(prefix))prefixPostings.set(prefix,new Set());
-          prefixPostings.get(prefix).add(doc.id);
+          if(!prefixPostings.has(prefix))prefixPostings.set(prefix,new Set());prefixPostings.get(prefix).add(id);
         }
       }
     }
-    return {entries,postings,prefixPostings,size:documents.length};
+    return {entries,postings,prefixPostings,size:entries.size};
   }
   function query(index,q){
-    const needle=normalize(q), qs=tokens(needle);
+    const needle=normalize(q),qs=tokens(needle);
     if(!qs.length)return [...index.entries.keys()].map(id=>({id,score:0}));
     let candidates=null;
     for(const token of qs){
@@ -53,13 +48,11 @@
       for(const token of qs){
         for(const [field,weight] of Object.entries(weights)){
           const value=e.fields[field];
-          if(value.split(' ').includes(token))score+=weight;
-          else if(value.includes(token))score+=Math.max(1,weight-2);
+          if(value.split(' ').includes(token))score+=weight;else if(value.includes(token))score+=Math.max(1,weight-2);
         }
         score+=(e.terms.get(token)||0);
       }
-      if(e.fields.title===needle)score+=100;
-      else if(e.fields.title.includes(needle))score+=20;
+      if(e.fields.title===needle)score+=100;else if(e.fields.title.includes(needle))score+=20;
       if(e.fields.number===needle)score+=40;
       results.push({id,score});
     }
