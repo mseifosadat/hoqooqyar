@@ -49,3 +49,11 @@ test('empty and punctuation-only queries return all documents without errors', (
   assert.equal(Search.query(index, '').length, docs.length);
   assert.equal(Search.query(index, '!!!').length, docs.length);
 });
+
+test('rejects documents without stable identifiers', () => {
+  assert.throws(() => Search.build([{ title: 'سند بدون شناسه', text: 'متن' }]), /unique non-empty id/);
+});
+
+test('rejects duplicate identifiers instead of silently overwriting indexed records', () => {
+  assert.throws(() => Search.build([{ id: 'same', title: 'اول', text: 'الف' }, { id: 'same', title: 'دوم', text: 'ب' }]), /unique non-empty id/);
+});
