@@ -53,7 +53,10 @@
         score+=(e.terms.get(token)||0);
       }
       if(e.fields.title===needle)score+=100;else if(e.fields.title.includes(needle))score+=20;
+      // Preserve token-based recall, but prefer documents containing the complete phrase.
       if(e.fields.number===needle)score+=40;
+      if(e.fields.body.includes(needle))score+=12;
+      if(e.fields.topics.includes(needle))score+=8;
       results.push({id,score});
     }
     return results.sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
