@@ -44,6 +44,15 @@ test('ranks exact title matches above body-only matches', () => {
   assert.equal(results[0].id, 'contract');
 });
 
+test('boosts complete body phrases above documents with only scattered token matches', () => {
+  const phraseDocs = [
+    { id: 'scattered', title: 'قانون عمومی', text: 'قرارداد در این بخش آمده و واژه‌های دیگری میان آن هستند' },
+    { id: 'phrase', title: 'سند مرتبط', text: 'شرایط قرارداد معتبر در متن این سند آمده است' }
+  ];
+  const results = Search.query(Search.build(phraseDocs), 'شرایط قرارداد معتبر');
+  assert.equal(results[0].id, 'phrase');
+});
+
 test('empty and punctuation-only queries return all documents without errors', () => {
   const index = Search.build(docs);
   assert.equal(Search.query(index, '').length, docs.length);
